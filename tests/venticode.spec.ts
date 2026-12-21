@@ -3,6 +3,44 @@ import { expect, test } from "@playwright/test";
 const offer = "https://licman-saas.netter.io/showcase?product=venticode";
 for (const lang of ["it", "en"]) {
   const base = lang === "it" ? "" : "/en";
+  test(`Venticode use cases in ${lang}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const text = lang === "it" ? "Casi d’uso" : "Use cases";
+    for (const slug of ["", "platform/"]) {
+      await page.goto(`${base}/${slug}?nolocale=1`);
+      await expect(page.locator("#venticode").getByRole("link", { name: text })).toHaveAttribute("href", `${base}/venticode/#use-cases`);
+    }
+
+    await page.goto(`${base}/venticode/?nolocale=1`);
+    await page.getByRole("link", { name: text }).click();
+    const cases = page.locator("#use-cases");
+    await expect(cases.locator("h2")).toBeInViewport();
+    const shortcuts = cases.getByRole("navigation").getByRole("link");
+    await expect(shortcuts).toHaveCount(4);
+    for (const shortcut of await shortcuts.all()) {
+      await shortcut.click();
+      const target = await shortcut.getAttribute("href");
+      await expect(cases.locator(`${target} h3`)).toBeInViewport();
+    }
+    await expect(cases.locator("h4")).toHaveText(lang === "it"
+      ? [
+          "Sviluppo SaaS", "Riscrittura di software", "Reverse engineering", "Lavoro d’ufficio",
+          "Assistenza clienti", "Presentazioni commerciali", "Progettazione CAD",
+          "Produzione e magazzino", "Analisi di big data", "Business analytics",
+        ]
+      : [
+          "SaaS development", "Software rewrites", "Reverse engineering", "Office work",
+          "Customer support", "Sales presentations", "CAD design",
+          "Production and inventory", "Big data analysis", "Business analytics",
+        ]);
+    for (const example of await cases.getByRole("article").all()) {
+      await expect(example.locator("q")).toHaveText(/\S/);
+      await expect(example.locator(":scope > p")).toHaveText(lang === "it"
+        ? [/Come ti aiuta Venticode\s*\S+/, /Cosa ottieni\s*\S+/]
+        : [/How Venticode helps\s*\S+/, /What you get\s*\S+/]);
+    }
+  });
+
   test(`Venticode pricing, features and checkout in ${lang}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     for (const slug of ["", "platform/", "install-venticode/", "pricing/", "venticode/"]) {

@@ -1,0 +1,74 @@
+---
+import Icon from "./Icon.astro";
+import type { Lang } from "../i18n/content";
+import { pick } from "../i18n/onprem";
+import { venticodeUseCases } from "../i18n/venticodeUseCases";
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = pick(lang);
+const groups = venticodeUseCases(lang);
+const how = t("Come ti aiuta Venticode", "How Venticode helps");
+const result = t("Cosa ottieni", "What you get");
+---
+<section class="sec sec--tint" id="use-cases" aria-labelledby="vc-cases-heading">
+  <div class="wrap">
+    <div class="shead">
+      <h2 class="h2" id="vc-cases-heading">{t("Casi d’uso di Venticode", "Venticode use cases")}</h2>
+      <p class="shead-lead">{t(
+        "Adatta una di queste richieste al tuo progetto. Scegli tu quali file, dati e strumenti può usare Venticode.",
+        "Adapt one of these requests to your project. You choose which files, data and tools Venticode can use.",
+      )}</p>
+    </div>
+    <nav aria-label={t("Casi d’uso per ambito", "Use cases by area")}>
+      {groups.map(group => (
+        <a class="arrowlink" href={`#${group.id}`}>{group.title} <span aria-hidden="true">↓</span></a>
+      ))}
+    </nav>
+    {groups.map(group => (
+      <section id={group.id} aria-labelledby={`${group.id}-title`}>
+        <div class="columns labels">
+          <h3 id={`${group.id}-title`}>{group.title}</h3>
+          <span aria-hidden="true">{how}</span>
+          <span aria-hidden="true">{result}</span>
+        </div>
+        {group.items.map(item => (
+          <article class="columns">
+            <div>
+              <h4 class="card-title"><Icon name={item.icon} size={22} />{item.title}</h4>
+              <p class="request"><q>{item.request}</q></p>
+            </div>
+            <p><span class="label">{how}</span> {item.how}</p>
+            <p><span class="label">{result}</span> {item.result}</p>
+          </article>
+        ))}
+      </section>
+    ))}
+  </div>
+</section>
+<style>
+  section { scroll-margin-top: 80px; }
+  .shead { margin-bottom: 20px; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 32px; }
+  .wrap > section { margin-top: 40px; }
+  h3 { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.2; }
+  .columns { display: grid; grid-template-columns: 1.1fr 1.35fr 1fr; gap: clamp(24px, 4vw, 64px); }
+  .labels span, .label { font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+  .labels { align-items: end; padding-bottom: 12px; }
+  article { padding: 26px 0; border-top: 1px solid var(--line); }
+  article:first-of-type { border-color: var(--fg-strong); }
+  article:last-child { border-bottom: 1px solid var(--line); }
+  h4 { display: flex; align-items: center; gap: 12px; }
+  h4 :global(svg) { flex: none; }
+  p { color: var(--fg-dim); }
+  .request { margin-top: 10px; color: var(--fg-mid); }
+  @media (min-width: 861px) {
+    .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+  @media (max-width: 860px) {
+    .labels { display: block; }
+    .labels span { display: none; }
+    article.columns { grid-template-columns: 1fr; gap: 16px; }
+    .label { display: block; color: var(--accent); margin-bottom: 4px; }
+  }
+</style>

@@ -1,4 +1,5 @@
 ---
+import VenticodeUseCases from "./VenticodeUseCases.astro";
 import type { Lang } from "../i18n/content";
 import { pick } from "../i18n/onprem";
 import { pages } from "../i18n/pages";
@@ -16,8 +17,9 @@ const hero = pages(lang).venticode.hero;
       <h1 class="h2-big">{hero.title[0]}<br/><span class="h-accent">{hero.title[1]}</span></h1>
       <p class="lead">{hero.lead}</p>
       <p class="unit">{c.price} {c.unit} · {t("IVA esclusa", "VAT excluded")}</p>
+      <a class="btn btn--a" href={buyUrl}>{c.buy} · {c.price} <span class="arr" aria-hidden="true">↗</span></a>
       <div class="actions">
-        <a class="btn btn--a" href={buyUrl}>{c.buy} · {c.price} <span class="arr" aria-hidden="true">↗</span></a>
+        <a class="arrowlink" href="#use-cases">{t("Casi d’uso", "Use cases")} <span aria-hidden="true">↓</span></a>
         <a class="arrowlink" href="#download">{t("Scarica", "Download")} ↓</a>
         <a class="arrowlink" href="#venticode-prezzo">{t("Calcola il prezzo", "Calculate your price")} <span aria-hidden="true">↓</span></a>
       </div>
@@ -27,6 +29,7 @@ const hero = pages(lang).venticode.hero;
     </a>
   </div>
 </section>
+<VenticodeUseCases lang={lang} />
 <section class="sec">
   <div class="wrap">
     <div class="shead">
@@ -67,7 +70,7 @@ const hero = pages(lang).venticode.hero;
   h1 { margin: 22px 0; font-size: clamp(46px, 5vw, 78px); letter-spacing: -.045em; }
   .lead { max-width: 46ch; font-size: clamp(17px, 1.35vw, 20px); }
   .unit { margin: 30px 0 14px; color: var(--fg-strong); }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 12px; }
   .btn { padding: 10px 18px; white-space: normal; gap: 14px; }
   .frame { display: block; position: relative; margin-right: 14px; box-shadow: 14px 14px var(--amber); border: 1px solid var(--line); }
   .frame img, figure img { display: block; width: 100%; height: auto; cursor: zoom-in; }

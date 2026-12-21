@@ -21,8 +21,9 @@ const offer = venticodeOffer(lang);
       <div class="shead-lead">
         <p>{c.lead}</p>
         <p>{offer.price} {offer.unit} · {offer.subscription}</p>
+        <a class="btn btn--a btn--sm" href={buyUrl}>{offer.buy} · {offer.price} <span class="arr" aria-hidden="true">↗</span></a>
         <div class="actions">
-          <a class="btn btn--a btn--sm" href={buyUrl}>{offer.buy} · {offer.price} <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="arrowlink" href={pagePath(lang, "venticode") + "#use-cases"}>{c.useCases} <span aria-hidden="true">→</span></a>
           <a class="arrowlink" href={pagePath(lang, "venticode")}>{c.more} <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -222,7 +223,8 @@ const offer = venticodeOffer(lang);
 <style>
   .shead-lead p { margin: 0 0 16px; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; }
-  .actions .btn { padding: 10px 14px; gap: 12px; white-space: normal; }
+  .shead-lead .actions { margin-top: 10px; gap: 4px 24px; }
+  .vc .btn { padding: 10px 14px; gap: 12px; white-space: normal; }
   .bottom { margin-top: 40px; }
 
   /* ── screenshot showcase ─────────────────────────────────── */

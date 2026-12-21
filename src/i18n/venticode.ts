@@ -32,9 +32,10 @@ export function venticode(lang: Lang) {
       t("Dal codice ai test, con i tuoi modelli.", "From code to tests, with your models."),
     ] as [string, string],
     lead: t(
-      "Scegli un modello open weight locale o nel data center aziendale. Lavora dalla GUI o dal terminale, controlla le modifiche e delega attività ai bot. Netter S.r.l. vende Venticode separatamente da Ventic.",
-      "Run an open-weight model locally or in your data center. Work in the GUI or terminal, review changes and delegate tasks to bots. Netter S.r.l. sells Venticode separately from Ventic.",
+      "Sviluppa un SaaS, riscrivi un gestionale o analizza le vendite con un modello open weight in locale o nel data center aziendale. Lavora dalla GUI o dal terminale, controlla le modifiche e delega attività ai bot. Netter S.r.l. vende Venticode separatamente da Ventic.",
+      "Build a SaaS product, rewrite a legacy application or analyse sales with an open-weight model running locally or in your data centre. Work in the GUI or terminal, review changes and delegate tasks to bots. Netter S.r.l. sells Venticode separately from Ventic.",
     ),
+    useCases: t("Casi d’uso", "Use cases"),
     more: t("Funzionalità e prezzi", "Features and pricing"),
     shotsLabel: t("Schermate reali di Venticode", "Real Venticode screens"),
     shots: [
