@@ -22,8 +22,8 @@ export function venticodeInstall(lang: Lang) {
     },
     activate: t("Attivazione", "Activation"),
     instructions: t(
-      "Installa il pacchetto Standalone per il tuo sistema. Al primo avvio della GUI desktop o della TUI inserisci la chiave di Licman. Per attivare da terminale su Linux usa venticode-standalone --license-activate. La verifica della licenza richiede Internet anche con un modello locale.",
-      "Install the Standalone package for your system. Enter your Licman key when you first open the desktop GUI or native TUI. On Linux, run venticode-standalone --license-activate to activate from a terminal. Licence validation requires internet access even when using a local model.",
+      "Installa il pacchetto Standalone per il tuo sistema. Al primo avvio della GUI desktop o della TUI inserisci la chiave di Licman. Per attivare da terminale su Linux usa ./bin/venticode-local --license-activate. La verifica della licenza richiede Internet anche con un modello locale.",
+      "Install the Standalone package for your system. Enter your Licman key when you first open the desktop GUI or native TUI. On Linux, run ./bin/venticode-local --license-activate to activate from a terminal. Licence validation requires internet access even when using a local model.",
     ),
     central: t("Installazione centralizzata", "Centralised deployment"),
     server: {
@@ -35,12 +35,12 @@ export function venticodeInstall(lang: Lang) {
         t("sulla tua infrastruttura.", "on your infrastructure."),
       ] as [string, string],
       lead: t(
-        "Il servizio Rust venticode gestisce sessioni, policy, approvazioni, metadati su PostgreSQL, trascrizioni cifrate su S3 e serve la Web UI da web/dist/. All'avvio applica da solo le migrazioni del database.",
-        "The Rust venticode service handles sessions, policies, approvals, PostgreSQL metadata, encrypted S3 transcripts and serves the Web UI from web/dist/. Database migrations run automatically on startup.",
+        "Il servizio Rust venticode gestisce sessioni, policy, approvazioni, metadati su PostgreSQL, trascrizioni cifrate su S3 e serve la Web UI da web/. All'avvio applica da solo le migrazioni del database.",
+        "The Rust venticode service handles sessions, policies, approvals, PostgreSQL metadata, encrypted S3 transcripts and serves the Web UI from web/. Database migrations run automatically on startup.",
       ),
       needsTitle: t("Prerequisiti server", "Server prerequisites"),
       needs: [
-        t("Host Linux x64 (o macOS/Windows) con accesso a PostgreSQL", "Linux x64 host (or macOS/Windows) with PostgreSQL access"),
+        t("Host Linux o Windows x64 con accesso a PostgreSQL", "Linux or Windows x64 host with PostgreSQL access"),
         t("Un database PostgreSQL vuoto e un bucket S3 privato (AWS o compatibile)", "An empty PostgreSQL database and a private S3 bucket (AWS or compatible)"),
         t("Endpoint LLM OpenAI o Anthropic (anche il tuo gateway Ventic)", "An OpenAI- or Anthropic-compatible LLM endpoint (including your Ventic gateway)"),
         t("Reverse proxy HTTPS con WebSocket upgrade e SSE senza buffer", "HTTPS reverse proxy with WebSocket upgrades and unbuffered SSE"),
@@ -48,7 +48,7 @@ export function venticodeInstall(lang: Lang) {
       envTitle: t("Componenti server", "Server components"),
       env: [
         { k: "venticode", v: t("Servizio HTTP/SSE/WS (default 127.0.0.1:4189)", "HTTP/SSE/WS service (default 127.0.0.1:4189)") },
-        { k: "web/dist/", v: t("Web UI e TUI WebAssembly già compilate", "Prebuilt Web UI and WebAssembly TUI") },
+        { k: "web/", v: t("Web UI e TUI WebAssembly già compilate", "Prebuilt Web UI and WebAssembly TUI") },
         { k: "PostgreSQL + S3", v: t("Metadati su Postgres, trascrizioni AES-256-GCM su S3", "Metadata in Postgres, AES-256-GCM transcripts in S3") },
         { k: "connector (opz.)", v: t("Apache Camel su 127.0.0.1:4190 per bot Slack, Telegram, GitLab", "Apache Camel on 127.0.0.1:4190 for Slack, Telegram & GitLab bots") },
       ],
@@ -62,7 +62,7 @@ export function venticodeInstall(lang: Lang) {
           ),
           code: `sha256sum --ignore-missing -c SHA256SUMS
 sudo mkdir -p /opt/venticode
-sudo tar -xzf venticode-linux-x64.tar.gz -C /opt/venticode`,
+sudo tar -xzf Venticode-1.0.0-server-linux-x64.tar.gz --strip-components=1 -C /opt/venticode`,
         },
         {
           n: "02",
@@ -91,7 +91,7 @@ export VENTICODE_CONTENT_KEY="$(openssl rand -base64 32)"`,
           code: `export VENTICODE_MODE="standalone"
 export VENTICODE_ORIGIN="https://code.example.org"
 export LISTEN="127.0.0.1:4189"
-export WEB_ROOT="/opt/venticode/web/dist"
+export WEB_ROOT="/opt/venticode/web"
 
 export DATABASE_URL="postgres://venticode:PASS@127.0.0.1:5432/venticode"
 export S3_BUCKET="venticode-transcripts"
@@ -146,7 +146,7 @@ export VENTICODE_LLM_API_KEY="sk-..."`,
       ),
       needsTitle: t("Cosa gira lato client", "What runs on the client side"),
       needs: [
-        t("venticode-harness sulla workstation, server dev o build runner (Linux, macOS, Windows)", "venticode-harness on your workstation, dev server or build runner (Linux, macOS, Windows)"),
+        t("venticode-harness sulla workstation, server dev o build runner (Linux, Windows)", "venticode-harness on your workstation, dev server or build runner (Linux, Windows)"),
         t("Browser moderno per la Web UI (nessuna installazione locale)", "Any modern browser for the Web UI (zero local install)"),
         t("venticode-tui sul tuo laptop per usare la TUI nativa da terminale", "venticode-tui on your laptop for the native terminal TUI"),
         t("Nessuna porta in ingresso né VPN: basta HTTPS/WSS in uscita verso il server", "No inbound ports or VPN needed: outbound HTTPS/WSS to the server is enough"),
@@ -155,22 +155,25 @@ export VENTICODE_LLM_API_KEY="sk-..."`,
       env: [
         { k: "venticode-harness", v: t("Esegue file, shell, terminali, MCP e sub-agent come utente OS dedicato", "Runs files, shell, terminals, MCP and sub-agents under a dedicated OS user") },
         { k: "Web UI", v: t("Servita dal server su https://code.example.org", "Served directly from https://code.example.org") },
-        { k: "venticode-tui", v: t("Client TUI nativo per Linux, macOS e Windows", "Native TUI client for Linux, macOS and Windows") },
+        { k: "venticode-tui", v: t("Client TUI nativo per Linux e Windows", "Native TUI client for Linux and Windows") },
       ],
       steps: [
         {
           n: "01",
           title: t("Scarica il pacchetto per la tua piattaforma", "Download the archive for your platform"),
           body: t(
-            "Usa lo stesso pacchetto precompilato della release su Linux, macOS (Apple Silicon o Intel) o Windows e verifica il checksum.",
-            "Grab the matching prebuilt release archive on Linux, macOS (Apple Silicon or Intel) or Windows and verify the checksum.",
+            "Scarica Harness e TUI per Linux o Windows x64. Verifica i checksum ed estrai gli archivi sulle rispettive macchine.",
+            "Download Harness and TUI for Linux or Windows x64. Check their hashes and extract the archives on the respective machines.",
           ),
-          code: `# macOS Apple Silicon (sostituisci con linux-x64 o macos-x64 se serve)
-shasum -a 256 --ignore-missing -c SHA256SUMS
-tar -xzf venticode-macos-arm64.tar.gz
+          code: `# Linux
+sha256sum --ignore-missing -c SHA256SUMS
+tar -xzf Venticode-1.0.0-harness-linux-x64.tar.gz --strip-components=1
+tar -xzf Venticode-1.0.0-tui-linux-x64.tar.gz --strip-components=1
 
 # Windows (PowerShell)
-Expand-Archive venticode.zip -DestinationPath .\\venticode`,
+Get-FileHash Venticode-1.0.0-*-windows-x64.zip -Algorithm SHA256
+Expand-Archive Venticode-1.0.0-harness-windows-x64.zip -DestinationPath .
+Expand-Archive Venticode-1.0.0-tui-windows-x64.zip -DestinationPath .`,
         },
         {
           n: "02",
@@ -210,7 +213,7 @@ export VENTICODE_HARNESS_MCP_GRANTS='{"postgres":1,"gitlab":1}'
         },
         {
           n: "05",
-          title: t("Avvia la CLI TUI nativa (venticode-tui) dal tuo terminale", "Launch the native CLI TUI (venticode-tui) from your terminal"),
+          title: t("Avvia la TUI nativa (venticode-tui) dal tuo terminale", "Launch the native TUI (venticode-tui) from your terminal"),
           body: t(
             "Lavora sulle stesse conversazioni server-side dal terminale con venticode-tui. Usa --standalone con lo stesso token di accesso, oppure avvia senza flag per fare login via browser su un portale Ventic.",
             "Work on the exact same server-side conversations from your terminal with venticode-tui. Pass --standalone with the same access token, or run without flags to sign in via browser against a Ventic portal.",

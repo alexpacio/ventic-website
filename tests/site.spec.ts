@@ -11,6 +11,7 @@ for (const { lang, home, pre, demo, pages, h2 } of langs) {
   const noOverflow = async (page: import('@playwright/test').Page, label: string) => {
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
+      await page.evaluate(async () => { await document.fonts.ready; });
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${label} width ${width}`).toBe(true);
     }
   };

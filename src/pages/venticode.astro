@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import VenticodeTour from "../components/VenticodeTour.astro";
+import VenticodeDownloads from "../components/VenticodeDownloads.astro";
 import VenticodePrice from "../components/VenticodePrice.astro";
 import Footer from "../components/Footer.astro";
 import { pages } from "../i18n/pages";
@@ -14,6 +15,7 @@ const seo = pages(lang).venticode.seo;
   <main id="main">
     <VenticodeTour lang={lang} />
     <VenticodePrice lang={lang} productPage />
+    <VenticodeDownloads lang={lang} />
   </main>
   <Footer lang={lang} />
 </Layout>

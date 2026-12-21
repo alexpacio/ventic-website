@@ -37,6 +37,7 @@ const c = venticodeOffer(lang);
       <p>{t("Conferma la quantità su Licman. Dopo l’approvazione del preventivo, paga con Stripe. Il rinnovo è automatico e puoi disdire a fine periodo.", "Confirm the quantity on Licman. Once your quote is approved, pay with Stripe. Your subscription renews automatically and you can cancel at the end of the billing period.")}</p>
       <a class="btn btn--a" href={buyUrl}>{c.buy} · {c.price}<span class="arr" aria-hidden="true">↗</span></a>
       <a class="arrowlink" href={c.brochureUrl}>{c.pdf} <span aria-hidden="true">↓</span></a>
+      <p><a class="arrowlink" href={pagePath(lang, "venticode") + "#download"}>{lang === "it" ? "Scarica Venticode" : "Download Venticode"} ↓</a></p>
     </div>
   </div>
 </section>

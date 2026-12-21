@@ -1,4 +1,5 @@
 ---
+import { pagePath } from "../i18n/pages";
 import type { Lang } from "../i18n/content";
 import { buyUrl, venticodeOffer } from "../i18n/venticodeOffer";
 import { venticodeInstall } from "../i18n/venticodeInstall";
@@ -23,6 +24,7 @@ const blocks = [
       <div class="shead-lead">
         <p>{c.instructions}</p>
         <a class="btn btn--a" href={buyUrl}>{offer.buy} · {offer.price} <span class="arr" aria-hidden="true">↗</span></a>
+      <p><a class="arrowlink" href={pagePath(lang, "venticode") + "#download"}>{lang === "it" ? "Scarica Venticode" : "Download Venticode"} ↓</a></p>
       </div>
     </div>
     <div class="jump-row">

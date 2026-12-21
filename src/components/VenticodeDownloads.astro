@@ -1,0 +1,131 @@
+---
+import sizes from "../i18n/venticodeDownloads.json";
+import type { Lang } from "../i18n/content";
+import { pick } from "../i18n/onprem";
+import { buyUrl, venticodeOffer } from "../i18n/venticodeOffer";
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = pick(lang);
+const offer = venticodeOffer(lang);
+const version = "1.0.0";
+const signingKey = "RWQKh9pzLuIpYvqmBWudQbNa6QyvBCPkzQC1BaA+rK8/r+uKZF01zRyT";
+const root = `https://ventic-public-release-artifacts.s3.fra.databucket.eu/venticode/commercial/${version}/`;
+const file = (suffix: string) => root + `Venticode-${version}-` + suffix;
+const size = (suffix: string) => {
+  const bytes = sizes[suffix as keyof typeof sizes];
+  if (!bytes) throw new Error("Missing download size for " + suffix);
+  const number = new Intl.NumberFormat(t("it-IT", "en-GB"), { maximumFractionDigits: bytes < 10_000_000 ? 1 : 0 });
+  return bytes < 1_000_000 ? number.format(bytes / 1000) + " kB" : number.format(bytes / 1_000_000) + " MB";
+};
+const componentFile = (role: string, suffix: string) =>
+  role + "-" + (role === "desktop" ? suffix.replace(".tar.gz", ".zip") : suffix);
+const platforms = [
+  { title: "Linux x64", suffix: "linux-x64.tar.gz", type: "TAR.GZ", start: "./bin/venticode-local" },
+  { title: "Windows x64", suffix: "windows-x64.zip", type: "ZIP", start: "bin\\Venticode-Standalone.exe" },
+];
+const components = [
+  ["client", t("Client completo", "Client bundle"), t("GUI, TUI, CLI e interfaccia web per un server esistente.", "GUI, TUI, CLI and web interface for an existing server.")],
+  ["gui", "GUI desktop", t("Interfaccia grafica. Una postazione per sessione.", "Graphical interface. One seat per session.")],
+  ["tui", "TUI", t("Terminale interattivo. Una postazione per sessione.", "Interactive terminal. One seat per session.")],
+  ["cli", "CLI", t("Comandi e automazioni senza consumo di postazioni.", "Commands and automation without using a seat.")],
+  ["harness", "Harness", t("Esegue gli strumenti sulla macchina di lavoro.", "Run tools on the machine that hosts your project.")],
+  ["server", "Server", t("Servizio centralizzato con interfaccia web. Richiede PostgreSQL e S3.", "Central service with the web interface. Requires PostgreSQL and S3.")],
+  ["desktop", "Harness Desktop", t("Controllo del desktop con consenso esplicito.", "Desktop control with explicit consent.")],
+];
+const extras = [
+  ["web.tar.gz", t("Client web", "Web client"), "TAR.GZ"],
+  ["chrome.zip", "Chrome", "ZIP"],
+  ["vscode.vsix", "VS Code", "VSIX"],
+  ["design-vscode.vsix", "Design · VS Code", "VSIX"],
+  ["design-web.tar.gz", "Design · Web", "TAR.GZ"],
+];
+---
+<section id="download" class="sec sec--rule" aria-labelledby="download-title">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <span class="plate">Venticode · {version}</span>
+        <h2 class="h2" id="download-title">{t("Scarica Venticode", "Download Venticode")}</h2>
+      </div>
+      <p class="shead-lead">{t("Per iniziare su un solo computer scegli Standalone. Include server locale, client, harness, Design, Multimedia, Video Studio, Harness Desktop, estensioni e APK Android.", "For one computer, start with Standalone. It includes the local server, clients, harness, Design, Multimedia, Video Studio, Harness Desktop, extensions and Android APK.")}</p>
+    </div>
+    <div class="packages">
+      {platforms.map(platform => (
+        <article>
+          <span class="plate">Standalone · {platform.type} · {size("standalone-" + platform.suffix)}</span>
+          <h3>{platform.title}</h3>
+          <p>{t("Estrai l’archivio e avvia", "Extract the archive and run")} <code>{platform.start}</code></p>
+          <a class="btn btn--a" href={file("standalone-" + platform.suffix)}>{t("Scarica per", "Download for")} {platform.title} <span aria-hidden="true">↓</span></a>
+        </article>
+      ))}
+      <article class="mobile">
+        <span class="plate">Mobile · APK · {size("android-arm64.apk")}</span>
+        <h3>Android ARM64</h3>
+        <p>{t("Da Android 9. Collega l’app a Venticode. Uso illimitato incluso, senza Licman sul telefono.", "Android 9 or later. Connect to Venticode. Unlimited use is included, with no Licman on the phone.")}</p>
+        <a class="btn btn--b" href={file("android-arm64.apk")}>{t("Scarica APK", "Download APK")} <span aria-hidden="true">↓</span></a>
+      </article>
+    </div>
+    <div class="note">
+      <p>{t("GUI desktop e TUI richiedono una licenza e la convalida online. Modelli e servizi esterni si configurano a parte. Video Studio richiede Python 3.11–3.14, FFmpeg e FFprobe.", "Desktop GUI and TUI require a licence and online validation. Configure models and external services separately. Video Studio requires Python 3.11–3.14, FFmpeg and FFprobe.")}</p>
+      <a class="arrowlink" href={buyUrl}>{offer.buy} · {offer.price} {offer.unit} · {t("IVA esclusa", "excl. VAT")} ↗</a>
+    </div>
+    <details>
+      <summary>{t("Componenti separati", "Individual components")}</summary>
+      {components.map(([key, name, description]) => (
+        <div class="row">
+          <div><h4>{name}</h4><p>{description}</p></div>
+          {platforms.map(platform => (
+            <a href={file(componentFile(key, platform.suffix))} aria-label={name + " · " + platform.title}>{platform.title} ↓ <small>{size(componentFile(key, platform.suffix))}</small></a>
+          ))}
+        </div>
+      ))}
+    </details>
+    <details>
+      <summary>{t("Web ed estensioni", "Web and extensions")}</summary>
+      {extras.map(([suffix, label, type]) => <div class="row"><h4>{label}</h4><a href={file(suffix)} aria-label={label + " · " + type}>{type} ↓ <small>{size(suffix)}</small></a></div>)}
+    </details>
+    <div class="verify">
+      <span>{t("Verifica i download", "Verify downloads")}</span>
+      <a href={root + "SHA256SUMS"}>SHA-256 ↓</a>
+      <a href={root + "SHA256SUMS.minisig"}>{t("Firma Minisign", "Minisign signature")} ↓</a>
+      <a href={root + "minisign.pub"}>{t("Chiave pubblica", "Public key")} ↓</a>
+    </div>
+    <details class="instructions">
+      <summary>{t("Come verifico la firma?", "How do I verify the signature?")}</summary>
+      <p>{t("Salva SHA256SUMS e SHA256SUMS.minisig nella stessa cartella del pacchetto. Con Minisign verifica la firma dell’elenco usando la chiave pubblica riportata qui.", "Save SHA256SUMS and SHA256SUMS.minisig next to your download. Use Minisign with the public key shown here to verify the signed list.")}</p>
+      <code>minisign -Vm SHA256SUMS -P {signingKey}</code>
+      <p>{t("Controlla poi che il valore SHA-256 del tuo file corrisponda alla riga con lo stesso nome. Se la firma o il valore non corrispondono, evita di installare il pacchetto.", "Check that the SHA-256 hash matches the entry with the same filename. If the signature or the hash is invalid, do not install the package.")}</p>
+      <code>Linux · sha256sum --ignore-missing -c SHA256SUMS</code>
+      <code>PowerShell · Get-FileHash Venticode-1.0.0-*.zip -Algorithm SHA256</code>
+    </details>
+  </div>
+</section>
+<style>
+  #download { scroll-margin-top: 68px; }
+  .plate { margin-bottom: 16px; }
+  .packages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  article { background: var(--deck); padding: clamp(20px, 2.4vw, 36px); border-top: 4px solid var(--accent); display: flex; flex-direction: column; }
+  .mobile { border-top-color: var(--amber); }
+  h3 { font-weight: 400; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.15; letter-spacing: -.03em; }
+  p { color: var(--fg-mid); margin: 0; font-size: 15px; }
+  article p { margin: 16px 0 28px; }
+  code { font: 14px var(--code); display: block; overflow-wrap: anywhere; margin-top: 5px; }
+  article .btn { margin-top: auto; padding: 12px 16px; gap: 12px; white-space: normal; }
+  .note, .verify { display: flex; flex-wrap: wrap; gap: 16px 30px; align-items: center; }
+  .note { justify-content: space-between; margin: 28px 0 42px; }
+  .note p { flex: 1 1 60ch; max-width: 82ch; }
+  details, .verify { border-top: 1px solid var(--line); }
+  summary { cursor: pointer; font-size: 22px; padding: 20px 0; }
+  .row { display: grid; grid-template-columns: 1fr 160px 160px; align-items: center; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line-soft); }
+  h4 { font-size: 17px; font-weight: 500; }
+  .row small { display: block; font-size: 13px; color: var(--fg-mid); margin-top: 6px; }
+  .row a, .verify a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; padding: 10px 0; }
+  .row a { text-decoration: none; }
+  .row a:hover { text-decoration: underline; }
+  .verify { padding-top: 18px; font-size: 14px; }
+  .instructions { border: 0; max-width: 82ch; }
+  .instructions summary { font-size: 16px; }
+  .instructions code { margin: 12px 0 18px; background: var(--deck); padding: 14px; }
+  @media(max-width: 940px) { .packages { grid-template-columns: minmax(0, 1fr); } }
+  @media(max-width: 720px) { .row { grid-template-columns: 1fr 1fr; gap: 4px; } .row > :first-child { grid-column: 1 / -1; } }
+</style>
