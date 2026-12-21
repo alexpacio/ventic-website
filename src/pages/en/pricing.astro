@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import Nav from "../../components/Nav.astro";
 import PriceHero from "../../components/PriceHero.astro";
 import Listino from "../../components/Listino.astro";
+import VenticodePrice from "../../components/VenticodePrice.astro";
 import Matrix from "../../components/Matrix.astro";
 import Sizing from "../../components/Sizing.astro";
 import HomeEnable from "../../components/HomeEnable.astro";
@@ -20,6 +21,7 @@ const jsonLd = pricingJsonLd(lang);
   <main id="main">
     <PriceHero lang={lang} />
     <Listino lang={lang} />
+    <VenticodePrice lang={lang} />
     <Matrix lang={lang} />
     <Sizing lang={lang} />
     <HomeEnable lang={lang} />

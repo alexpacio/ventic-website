@@ -1,64 +1,37 @@
 ---
 import type { Lang } from "../i18n/content";
-import { VENTICODE_LICENSE_NAME, VENTICODE_LICENSE_URL } from "../i18n/venticode";
+import { buyUrl, venticodeOffer } from "../i18n/venticodeOffer";
 import { venticodeInstall } from "../i18n/venticodeInstall";
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const c = venticodeInstall(lang);
+const offer = venticodeOffer(lang);
 const blocks = [
   { data: c.server, cls: "sec sec--rule", accent: "var(--accent)" },
   { data: c.client, cls: "sec sec--tint", accent: "var(--jade-ink)" },
 ];
 ---
-<!-- Prebuilt GitHub Releases artifacts + quick navigation -->
-<section class="sec sec--tint art-sec">
+<section class="sec sec--tint">
   <div class="wrap">
-    <div class="shead art-head">
+    <div class="shead">
       <div>
-        <span class="plate">{c.artifacts.plate}</span>
-        <h2 class="h2">{c.artifacts.title}</h2>
+        <span class="plate">{c.activate}</span>
+        <h2 class="h2">{offer.price} {offer.unit}</h2>
+        <p>{offer.subscription}</p>
       </div>
       <div class="shead-lead">
-        <p>{c.artifacts.lead}</p>
-        <p><a class="arrowlink" href={VENTICODE_LICENSE_URL}>{VENTICODE_LICENSE_NAME}</a></p>
-        <div class="jump-row">
-          <a class="btn btn--a btn--sm" href={c.releasesUrl} target="_blank" rel="noopener noreferrer">
-            {c.jump.releases} <span class="arr" aria-hidden="true">↗</span>
-          </a>
-          <a class="btn btn--ghost btn--sm" href={`#${c.server.id}`}>{c.jump.server}</a>
-          <a class="btn btn--ghost btn--sm" href={`#${c.client.id}`}>{c.jump.client}</a>
-        </div>
+        <p>{c.instructions}</p>
+        <a class="btn btn--a" href={buyUrl}>{offer.buy} · {offer.price} <span class="arr" aria-hidden="true">↗</span></a>
       </div>
     </div>
-
-    <div class="art-grid hairgrid">
-      {c.artifacts.items.map((a) => (
-        <a
-          class="art-card vt-card"
-          href={`${c.releasesUrl}/download/${a.file}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span class="mono art-os">{a.os}</span>
-          <strong class="art-file">{a.file}</strong>
-          <span class="art-role">{a.role}</span>
-        </a>
-      ))}
-    </div>
-
-    <div class="art-contents">
-      <span class="mono art-clbl">{c.artifacts.contentsLabel}</span>
-      <ul class="art-pills">
-        {c.artifacts.contents.map((item) => <li class="mono art-pill">{item}</li>)}
-        <li class="mono art-pill art-pill--sum">
-          <a href={`${c.releasesUrl}/download/SHA256SUMS`} target="_blank" rel="noopener noreferrer">SHA256SUMS ↗</a>
-        </li>
-      </ul>
+    <div class="jump-row">
+      <span class="plate">{c.central}</span>
+      <a class="btn btn--ghost btn--sm" href={`#${c.server.id}`}>{c.jump.server}</a>
+      <a class="btn btn--ghost btn--sm" href={`#${c.client.id}`}>{c.jump.client}</a>
     </div>
   </div>
 </section>
-
 <!-- Two separate step-by-step sections: 01 Server side, 02 Client side -->
 {blocks.map(({ data, cls, accent }) => (
   <section id={data.id} class={cls}>
@@ -90,9 +63,6 @@ const blocks = [
               ))}
             </dl>
           </div>
-          <a class="btn btn--b btn--sm wide" href={c.repoUrl} target="_blank" rel="noopener noreferrer">
-            {c.jump.repo} <span class="arr" aria-hidden="true">↗</span>
-          </a>
         </aside>
 
         <ol class="steps" style={`--step-accent:${accent}`}>
@@ -133,49 +103,8 @@ const blocks = [
 </script>
 
 <style>
-  .art-sec { padding: 64px 0 72px; }
-  .art-head { margin-bottom: 32px; }
-  .art-head .shead-lead p { margin: 0 0 18px; }
-  .jump-row { display: flex; flex-wrap: wrap; gap: 8px; }
-
-  .art-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .art-card {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 20px;
-    color: var(--fg);
-  }
-  .art-card:hover { color: var(--fg-strong); }
-  .art-os { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-  .art-file {
-    font-family: var(--code);
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--fg-strong);
-    word-break: break-all;
-  }
-  .art-role { font-size: 13px; color: var(--fg-mid); }
-
-  .art-contents {
-    margin-top: 18px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 14px;
-  }
-  .art-clbl { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-mute); }
-  .art-pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .art-pill {
-    font-family: var(--code);
-    font-size: 12px;
-    padding: 4px 10px;
-    background: var(--ink);
-    border: 1px solid var(--line-soft);
-    color: var(--fg-dim);
-  }
-  .art-pill--sum { border-color: var(--line); }
-  .art-pill--sum a { color: var(--accent); }
+  .shead-lead .btn { margin-top: 20px; white-space: normal; padding: 12px 16px; gap: 12px; }
+  .jump-row { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
 
   /* ── server / client step layouts ────────────────────────── */
   .layout { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 40px; align-items: start; }
@@ -193,7 +122,6 @@ const blocks = [
   .dl { margin: 0; display: flex; flex-direction: column; gap: 12px; }
   .dl-row dt { font-family: var(--code); font-size: 12px; font-weight: 500; color: var(--accent); }
   .dl-row dd { margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: var(--fg-dim); }
-  .wide { width: 100%; }
 
   .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   .step {
@@ -280,12 +208,10 @@ const blocks = [
   }
 
   @media (max-width: 1080px) {
-    .art-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .layout { grid-template-columns: 1fr; }
     .side { position: static; }
   }
   @media (max-width: 600px) {
-    .art-grid { grid-template-columns: 1fr; }
     .step { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
     .num { width: 36px; height: 36px; font-size: 12px; }
     .step::before { left: 17px; top: 38px; }

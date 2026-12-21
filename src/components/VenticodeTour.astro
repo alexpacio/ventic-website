@@ -1,0 +1,94 @@
+---
+import type { Lang } from "../i18n/content";
+import { pick } from "../i18n/onprem";
+import { pages } from "../i18n/pages";
+import { buyUrl, venticodeOffer } from "../i18n/venticodeOffer";
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = pick(lang);
+const c = venticodeOffer(lang);
+const hero = pages(lang).venticode.hero;
+---
+<section class="sec sec--dark">
+  <div class="wrap hero">
+    <div>
+      <span class="plate"><img src="/venticode/mark.svg" alt="" width="31" height="31" />{hero.plate}</span>
+      <h1 class="h2-big">{hero.title[0]}<br/><span class="h-accent">{hero.title[1]}</span></h1>
+      <p class="lead">{hero.lead}</p>
+      <p class="unit">{c.price} {c.unit} · {t("IVA esclusa", "VAT excluded")}</p>
+      <div class="actions">
+        <a class="btn btn--a" href={buyUrl}>{c.buy} · {c.price} <span class="arr" aria-hidden="true">↗</span></a>
+        <a class="arrowlink" href="#venticode-prezzo">{t("Calcola il prezzo", "Calculate your price")} <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <a class="frame" href={c.features[0].image} target="_blank" rel="noopener">
+      <img src={c.features[0].image} alt={c.features[0].intro} width="1280" height="760" fetchpriority="high" />
+    </a>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="shead">
+      <h2 class="h2">{t("Dentro Venticode", "Inside Venticode")}</h2>
+      <a class="arrowlink" href={c.brochureUrl}>{c.pdf} <span aria-hidden="true">↓</span></a>
+    </div>
+    {c.features.map((area, i) => (
+      <details name="vc-tour" open={i === 0}>
+        <summary><span class="index">0{i+1}</span>{area.title}</summary>
+        <div class="show">
+          <figure>
+            <a href={area.image} target="_blank" rel="noopener">
+              <img src={area.image} alt={area.intro} width="1280" height="760" loading="lazy" />
+            </a>
+            <figcaption>{area.intro} <a href={area.image} target="_blank" rel="noopener">{t("Ingrandisci", "Enlarge")} ↗</a></figcaption>
+          </figure>
+          <div class="points">
+            {area.topics.map(topic => <article><h3>{topic.heading}</h3><p>{topic.body}</p></article>)}
+          </div>
+        </div>
+      </details>
+    ))}
+  </div>
+</section>
+<section class="sec sec--dark">
+  <div class="wrap">
+    <div class="shead">
+      <h2 class="h2">{c.comparison.title}</h2>
+      <p class="shead-lead">{c.comparison.intro}</p>
+    </div>
+    <div class="compare">
+      {c.comparison.topics.map(topic => <article><h3>{topic.heading}</h3><p>{topic.body}</p></article>)}
+    </div>
+  </div>
+</section>
+<style>
+  .hero, .show { display: grid; align-items: center; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 82px); }
+  h1 { margin: 22px 0; font-size: clamp(46px, 5vw, 78px); letter-spacing: -.045em; }
+  .lead { max-width: 46ch; font-size: clamp(17px, 1.35vw, 20px); }
+  .unit { margin: 30px 0 14px; color: var(--fg-strong); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; }
+  .btn { padding: 10px 18px; white-space: normal; gap: 14px; }
+  .frame { display: block; position: relative; margin-right: 14px; box-shadow: 14px 14px var(--amber); border: 1px solid var(--line); }
+  .frame img, figure img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { display: flex; align-items: center; gap: 20px; font-size: clamp(19px, 2.15vw, 30px); line-height: 1.22; padding: 24px 0; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; margin-left: auto; }
+  details[open] summary::after { content: "−"; }
+  details[open] summary, summary:hover, .index, figcaption a { color: var(--accent); }
+  .index, figcaption { font-size: 14px; }
+  .show { grid-template-columns: 1.15fr 1fr; align-items: start; padding: 12px 0 40px; }
+  figure { margin: 0; }
+  figcaption { color: var(--fg-mid); margin-top: 10px; }
+  .points, .compare { display: grid; gap: 22px; }
+  h3 { font-weight: 500; font-size: 19px; line-height: 1.3; }
+  article p { color: var(--fg-dim); font-size: 16px; margin: 6px 0 0; }
+  .compare { grid-template-columns: 1fr 1fr; gap: 36px 60px; }
+  .compare article { border-top: 1px solid var(--line); padding-top: 20px; }
+  .compare article:nth-child(n+3) h3 { color: var(--amber); }
+  @media(max-width: 860px) {
+    .hero, .show, .compare { grid-template-columns: minmax(0, 1fr); }
+    summary { gap: 12px; }
+  }
+</style>

@@ -1,0 +1,154 @@
+[
+  {
+    "image":"chat",
+    "it":[
+      "Dal primo incarico ai test",
+      "Nella chat di progetto segui le modifiche al README, i comandi e l’esito dei test.",
+      "Orientarsi nel codice","Apri una cartella, cerca simboli e file, leggi il codice e chiedi un piano. L’agente tiene insieme istruzioni di progetto, cronologia e contesto della conversazione.",
+      "Modificare e verificare","Esamina le differenze, autorizza una modifica e segui build e test nel terminale. Apri gli output estesi, correggi gli errori e annulla le modifiche supportate.",
+      "Lavorare con Git","Separa gli interventi in worktree, controlla il diff e prepara commit e pull request. Con GitHub collegato, un bot può esaminare le proposte e un altro preparare le correzioni.",
+      "Riprendere il lavoro","Ritrova le conversazioni, allega file, accoda richieste e interrompi un’attività. Segui piano, strumenti, contesto, token e stime di costo quando disponibili."
+    ],
+    "en":[
+      "From the first task to passing tests",
+      "The project chat shows the README changes, commands and test results together.",
+      "Explore the code","Open a folder, search for symbols and files, read code and request a plan. The agent brings project instructions, history and conversation context together.",
+      "Edit and verify","Inspect changes, authorize edits and follow builds and tests in the terminal. Expand long outputs, fix errors and undo supported changes.",
+      "Work with Git","Isolate tasks in worktrees, review diffs and prepare commits and pull requests. Connect GitHub to have one bot review proposals and another prepare fixes.",
+      "Resume work","Find past chats, attach files, queue requests and interrupt tasks. Follow the plan, tools, context, tokens and cost estimates where available."
+    ]
+  },
+  {
+    "image":"providers",
+    "it":[
+      "Scegli dove eseguire il modello",
+      "Il pannello dei provider raccoglie le connessioni e il modello predefinito del progetto.",
+      "Modelli open weight sul tuo computer","Con llama.cpp puoi usare pesi compatibili sulla tua macchina. Scegli un modello adatto a memoria, hardware, finestra di contesto e uso degli strumenti.",
+      "Nel data center aziendale","Esponi un modello open weight su un endpoint compatibile con le API OpenAI nella rete privata. Più sviluppatori possono usare lo stesso server di inferenza.",
+      "Provider e ragionamento","Configura anche Netter, Anthropic, Strata o un altro endpoint compatibile. Scegli modello e livello di ragionamento secondo le capacità disponibili.",
+      "Dove viaggiano i dati","Il provider scelto riceve il contesto inviato al modello. Verifica anche strumenti, integrazioni e servizi esterni. Le sessioni a pagamento richiedono la convalida online di Licman."
+    ],
+    "en":[
+      "Choose where your model runs",
+      "The provider panel brings connections and the default model together.",
+      "Open-weight models on your computer","Run compatible weights on your own machine with llama.cpp. Match the model to your memory, hardware, context window and tool requirements.",
+      "In your own data center","Serve an open-weight model on a private OpenAI-compatible API endpoint. Multiple developers can share one inference server.",
+      "Providers and reasoning","Configure Netter, Anthropic, Strata or another compatible endpoint. Select the model and reasoning effort according to available capabilities.",
+      "Where data travels","The selected provider receives context sent to the model. Review tools, integrations and external services too. Paid sessions require online validation by Licman."
+    ]
+  },
+  {
+    "image":"agents",
+    "it":[
+      "Agenti, bot e automazioni",
+      "Prima di avviare un sottoagente puoi controllare l’incarico e decidere se autorizzarlo.",
+      "Delegare con controllo","Dividi un lavoro tra specialisti. Apri i dettagli di ciascun sottoagente, invia nuove indicazioni, rispondi alle domande e ferma una singola attività.",
+      "Memoria e competenze","Riusa istruzioni, profili e memoria. Cerca le skill pertinenti, collega strumenti MCP e agenti ACP e abilita soltanto le azioni utili al progetto.",
+      "Bot per il team","Crea bot dal catalogo o personalizza un modello. Collega Slack, Telegram o GitLab, menziona @ventic e rivedi le operazioni di scrittura prima dell’invio.",
+      "Routine e integrazioni","Programma controlli ricorrenti, collega account e gestisci i permessi. Per esempio, avvia una revisione solo quando cambia il codice di una pull request."
+    ],
+    "en":[
+      "Agents, bots and automation",
+      "Inspect the proposed assignment and decide whether to start a subagent.",
+      "Delegate with control","Split work among specialists. Open each subagent’s details, send follow-ups, answer questions and stop one task independently.",
+      "Memory and skills","Reuse instructions, profiles and memory. Find relevant skills, connect MCP tools and ACP agents and enable the actions each project needs.",
+      "Team bots","Create bots from the directory or customize a preset. Connect Slack, Telegram or GitLab, mention @ventic and review write actions before sending.",
+      "Routines and integrations","Schedule recurring checks, connect accounts and manage permissions. For example, start a review only when a pull request’s code changes."
+    ]
+  },
+  {
+    "image":"surfaces",
+    "it":[
+      "Computer, browser e dati",
+      "Dal monitor di un ambiente configurato puoi osservare il lavoro e riprendere il controllo.",
+      "Postazione locale o remota","Organizza cartelle e chat per computer. Il servizio di esecuzione, chiamato harness, lavora sulla macchina autorizzata. Gestisci abbinamenti e revoche.",
+      "Ricerca e navigazione","Cerca fonti, estrai testo e usa il browser privato. Con l’estensione Chrome puoi condividere le schede autorizzate e verificare un percorso nell’applicazione.",
+      "Desktop interattivo","Con il plugin Harness Desktop puoi autorizzare il controllo del tuo computer. Su infrastruttura Kubernetes configurata, vBrowser e vDesktop offrono browser e desktop remoti.",
+      "Analisi dei dati","Incrocia CSV, JSON e fonti collegate con DuckDB se installato. Verifica righe mancanti, filtri e aggregazioni, poi consulta tabelle, grafici e risultati esportabili."
+    ],
+    "en":[
+      "Computers, browsers and data",
+      "Monitor a configured environment and take back control when needed.",
+      "Local or remote work","Organize folders and chats by computer. A runtime called the harness works on the authorized machine. Manage pairing and revoke access.",
+      "Research and browsing","Find sources, extract text and use the private browser. Share authorized tabs with the Chrome extension and test an application workflow.",
+      "Interactive desktops","Authorize control of your computer with the Harness Desktop plugin. On configured Kubernetes infrastructure, vBrowser and vDesktop provide remote browsers and desktops.",
+      "Data analysis","Join CSV, JSON and connected sources with DuckDB when installed. Check missing rows, filters and aggregations, then explore tables, charts and exportable results."
+    ]
+  },
+  {
+    "image":"design",
+    "it":[
+      "Dalla chat al prototipo",
+      "Con Design scegli il formato di lavoro e tieni la conversazione accanto all’anteprima.",
+      "Design e codice","Crea interfacce, pagine, elementi vettoriali, scene 3D e presentazioni. Lavora sulla tela, salva revisioni e confronta le modifiche con i sorgenti prima di applicarle.",
+      "Risultati interattivi","Apri codice, immagini e anteprime in schede affiancate alla chat. Esporta il risultato o condividi un’istantanea tramite link con le autorizzazioni previste.",
+      "Documenti e voce","Sul desktop il plugin Multimedia aggiunge immagini, OCR, documenti Word, audio, trascrizione e sintesi vocale. Disponibilità e qualità dipendono dai servizi configurati.",
+      "Video Studio","Genera e monta scene con titoli, sottotitoli e audio sul desktop. Design è disponibile anche nella GUI web e in VS Code. TUI e CLI presentano riepiloghi testuali."
+    ],
+    "en":[
+      "From chat to prototype",
+      "Choose a format in Design and keep the conversation next to the preview.",
+      "Design and code","Create interfaces, pages, vectors, 3D scenes and presentations. Edit on the canvas, save revisions and compare changes with the source before applying them.",
+      "Interactive results","Open code, images and previews in tabs beside your chat. Export results or share snapshots by link with the appropriate permissions.",
+      "Documents and voice","The desktop Multimedia plugin adds images, OCR, Word documents, audio, transcription and speech synthesis. Availability and quality depend on configured services.",
+      "Video Studio","Generate and edit scenes with titles, captions and sound on desktop. Design also works in the web GUI and VS Code. TUI and CLI provide text summaries."
+    ]
+  },
+  {
+    "image":"edit",
+    "it":[
+      "Permessi e supervisione umana",
+      "L’agente propone di modificare un file. Puoi approvare la richiesta, negarla o dare altre istruzioni.",
+      "Accesso ai progetti","La versione standalone usa un profilo privato con SQLite. Autorizza solo le cartelle necessarie o abilita i permessi dell’utente per terminali e strumenti personali.",
+      "Tracciabilità","Consulta richieste, operazioni e risultati nella conversazione. Nelle installazioni server puoi separare organizzazioni e utenti, amministrare gli accessi e collegare ambienti di esecuzione.",
+      "AI Act europeo","Il progetto segue i principi di supervisione umana e tracciabilità dell’AI Act europeo. Gli obblighi applicabili vanno valutati in base al ruolo, al modello e al caso d’uso.",
+      "PII masking · in sviluppo","È previsto il mascheramento dei dati personali identificabili prima dell’invio al modello. La funzione non è ancora disponibile. Verifica i dati condivisi prima di inviarli."
+    ],
+    "en":[
+      "Permissions and human oversight",
+      "The agent proposes a file edit. Approve, decline or provide different instructions.",
+      "Project access","The standalone edition uses a private SQLite profile. Authorize only the folders you need or enable user permissions for terminals and personal tools.",
+      "Traceability","Review requests, operations and results in the conversation. Server installations can separate organizations and users, manage access and connect runtimes.",
+      "European AI Act","The design follows the European AI Act principles of human oversight and traceability. Assess applicable obligations for your role, model and use case.",
+      "PII masking · in development","Masking personally identifiable information before sending it to the model is planned. This feature is not available yet. Review shared data before sending."
+    ]
+  },
+  {
+    "image":"",
+    "it":[
+      "Venticode, Claude Code e Codex",
+      "Tutti e tre possono leggere codice, modificare file ed eseguire comandi. La scelta dipende anche da come vuoi lavorare dopo la modifica.",
+      "Claude Code","Porta Claude nel terminale, nell’IDE, sul desktop e nel browser. Offre integrazioni e automazioni per lo sviluppo. Con Venticode puoi anche scegliere i pesi da eseguire sulla tua infrastruttura.",
+      "Codex","Permette di pianificare, esaminare differenze e delegare attività a sottoagenti. Anche la CLI di Codex supporta modelli locali tramite Ollama o LM Studio.",
+      "Dove Venticode può offrire di più","Immagina di correggere un’app, verificarla nel browser, aggiornare il prototipo e preparare un video per il team. Venticode riunisce questi passaggi nella stessa area di progetto con i plugin adatti.",
+      "Un altro esempio","Un team può ospitare un modello open weight nel proprio data center, interrogare dati con DuckDB e affidare a un bot una verifica periodica. Ogni servizio richiede configurazione e permessi dedicati."
+    ],
+    "en":[
+      "Venticode, Claude Code and Codex",
+      "All three can read code, edit files and run commands. Your choice also depends on what you want to do after the edit.",
+      "Claude Code","Brings Claude to the terminal, IDE, desktop and browser, with integrations and coding automations. With Venticode you can also choose which weights to run on your infrastructure.",
+      "Codex","Plan work, review diffs and delegate tasks to subagents. The Codex CLI also supports local models through Ollama or LM Studio.",
+      "Where Venticode can offer more","Imagine fixing an app, testing it in a browser, updating the prototype and producing a video for the team. With the appropriate plugins, Venticode brings these steps together in the same project workspace.",
+      "Another example","A team can host an open-weight model in its own data center, query data with DuckDB and ask a bot to run periodic checks. Each service needs its own configuration and permissions."
+    ]
+  },
+  {
+    "image":"",
+    "it":[
+      "Una licenza per le sessioni simultanee",
+      "Netter S.r.l. vende Venticode separatamente da Ventic e Netter Intelligence. Scegli quante sessioni native vuoi tenere aperte contemporaneamente.",
+      "Come si contano le postazioni","Una TUI nativa e una GUI desktop aperte insieme occupano due postazioni, anche sullo stesso computer. Cambiare chat non ne occupa altre. CLI, browser e VS Code sono esclusi.",
+      "Mobile illimitato incluso","Usa iOS e Android senza limiti di dispositivi o sessioni e senza Licman sul telefono. Collegati via HTTPS o associa il dispositivo con un codice QR tramite Iroh.",
+      "Licenza proprietaria","Ricevi i pacchetti binari di Venticode, senza codice sorgente. Gli artefatti di rilascio sono archiviati su S3. I componenti di terze parti mantengono le proprie licenze.",
+      "Cosa configurare","L’interfaccia è disponibile in italiano, inglese, francese, tedesco e spagnolo. Modelli, plugin, infrastrutture e servizi esterni richiedono configurazione e possono comportare costi separati."
+    ],
+    "en":[
+      "One subscription for concurrent sessions",
+      "Netter S.r.l. sells Venticode separately from Ventic and Netter Intelligence. Choose how many native sessions you want to keep open at once.",
+      "How seats are counted","A native TUI and a desktop GUI running together use two seats, even on one computer. Switching chats uses no extra seat. CLI, browser and VS Code are excluded.",
+      "Unlimited mobile access included","Use unlimited iOS and Android devices and sessions without Licman on the phone. Connect over HTTPS or pair a device via an Iroh QR code.",
+      "Proprietary license","You receive Venticode binaries without source code. Release artifacts are stored on S3. Third-party components retain their own licenses.",
+      "What to configure","The interface supports Italian, English, French, German and Spanish. Models, plugins, infrastructure and external services require configuration and may incur separate costs."
+    ]
+  }
+]

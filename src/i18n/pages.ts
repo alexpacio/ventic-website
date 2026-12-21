@@ -141,43 +141,34 @@ export function pages(lang: Lang) {
       nav: "Venticode",
       crumb: "Venticode",
       seo: {
-        title: t("Venticode — agente di coding e bot centralizzato", "Venticode — centralized coding and bot agent"),
+        title: t("Venticode Standalone — agente di sviluppo AI e prezzi", "Venticode Standalone — AI coding agent and pricing"),
         desc: t(
-          "Agente di coding e bot @ventic lato server in Rust con codice sorgente disponibile, Web UI WASM, CLI TUI, bot Slack/Telegram/GitLab con revisione umana e runner remoto senza porte aperte.",
-          "Source-available Rust server-side coding and @ventic bot agent with a WASM Web UI, terminal client, Slack/Telegram/GitLab bots with human review, and an outbound remote runner.",
+          "Programma con modelli open weight locali o nel tuo data center. Scopri le funzioni di Venticode, calcola il prezzo per sessione e acquista su Licman.",
+          "Code with open-weight models on your machine or in your data center. Explore Venticode, calculate the price per concurrent session and buy on Licman.",
         ),
       },
       hero: {
-        plate: "Venticode · Source-available",
-        title: t(
-          ["Agente di coding centralizzato.", "Web, CLI TUI e bot."],
-          ["Centralized coding agent.", "Web, CLI TUI and bots."],
-        ),
+        plate: "Venticode · Standalone",
+        title: t(["Il tuo codice.", "I tuoi modelli."], ["Your code.", "Your models."]),
         lead: t(
-          "Scritto in Rust, con Web UI WebAssembly e CLI TUI sincronizzate sullo stile di Pi agent. I bot @ventic su Slack, Telegram e GitLab leggono codice e log sull'harness e trattengono bozze e modifiche per revisione. Gli strumenti vengono eseguiti in remoto senza porte aperte.",
-          "Written in Rust with a synced WebAssembly Web UI and CLI TUI in the spirit of Pi agent. The @ventic bots on Slack, Telegram and GitLab inspect code and logs on the harness and hold drafts and edits for review. Tools run remotely with zero open ports.",
+          "Con Venticode puoi modificare il codice, eseguire i test e verificare il risultato nel browser. Usa un modello open weight sul tuo computer, nel data center aziendale o scegli un provider esterno.",
+          "Edit code, run tests and check the result in a browser with Venticode. Run an open-weight model on your computer, host one in your data center or choose an external provider.",
         ),
       },
     },
     installVenticode: {
-      nav: t("Installa Venticode", "Deploy Venticode"),
-      crumb: t("Installa Venticode", "Deploy Venticode"),
+      nav: t("Installa Venticode", "Install Venticode"),
+      crumb: t("Installa Venticode", "Install Venticode"),
       seo: {
-        title: t("Installa Venticode — guida server e client passo passo", "Deploy Venticode — server and client step-by-step guide"),
-        desc: t(
-          "Installa Venticode dagli artefatti precompilati su GitHub Releases (Linux, macOS, Windows): guida passo passo separata per parte server (venticode, PostgreSQL, S3, connettore bot) e parti client (venticode-harness, Web UI, venticode-tui).",
-          "Install Venticode from prebuilt GitHub Releases artifacts (Linux, macOS, Windows): separate step-by-step guides for the server side (venticode, PostgreSQL, S3, bot connector) and client side (venticode-harness, Web UI, venticode-tui).",
-        ),
+        title: t("Installa e attiva Venticode", "Install and activate Venticode"),
+        desc: t("Attivazione di Venticode Standalone con Licman e configurazione separata di server e client.", "Activate Venticode Standalone with Licman or configure a separate server and clients."),
       },
       hero: {
-        plate: t("Installa Venticode", "Deploy Venticode"),
-        title: t(
-          ["Parte server e client,", "passo dopo passo."],
-          ["Server and clients,", "step by step."],
-        ),
+        plate: "Venticode · Standalone",
+        title: t(["Installa e attiva", "Venticode"], ["Install and activate", "Venticode"]),
         lead: t(
-          "Scarica gli artefatti già compilati dalla CI su GitHub (Linux x64, macOS, Windows) con verifica SHA256SUMS. Configura il servizio centrale e collega runner, Web UI e CLI TUI in pochi minuti.",
-          "Download prebuilt CI artifacts from GitHub Releases (Linux x64, macOS, Windows) with SHA256SUMS verification. Set up the central service and connect runners, Web UI and CLI TUI in minutes.",
+          "Per lavorare in locale bastano il pacchetto Standalone e la chiave di licenza. La configurazione di server e client separati riguarda solo le installazioni centralizzate.",
+          "For local use you need the Standalone package and your licence key. Separate server and client setup applies only to centralised deployments.",
         ),
       },
     },
@@ -254,7 +245,7 @@ export function navGroups(lang: Lang): NavGroup[] {
       items: [
         { label: p.onprem.nav, desc: t("Sul tuo Kubernetes in otto passi", "On your Kubernetes in eight steps"), href: pagePath(lang, "onprem") },
         { label: t("Installa la demo", "Deploy a demo"), desc: t("Guida passo passo alla demo self-hosted", "Step-by-step self-hosted demo guide"), href: `${pre}/demo/` },
-        { label: p.installVenticode.nav, desc: t("Guida passo passo server e client", "Server and client step-by-step guide"), href: pagePath(lang, "installVenticode") },
+        { label: p.installVenticode.nav, desc: t("Attivazione e configurazione", "Activation and setup"), href: pagePath(lang, "installVenticode") },
       ],
     },
   ];

@@ -1,10 +1,6 @@
 import type { Lang } from "./content";
 import { pick } from "./onprem";
 
-export const VENTICODE_REPO_URL = "https://github.com/alexpacio/venticode";
-export const VENTICODE_LICENSE_URL = `${VENTICODE_REPO_URL}/blob/main/LICENSE`;
-export const VENTICODE_LICENSE_NAME = "Venticode Source-Available License 1.0";
-
 export interface VenticodeShot {
   id: string;
   tab: string;
@@ -30,17 +26,16 @@ export function venticode(lang: Lang) {
 
   return {
     id: "venticode",
-    plate: "Venticode · Source-available",
+    plate: "Venticode · Standalone",
     title: [
-      t("Un agente di coding centralizzato.", "A centralized coding agent."),
-      t("Web, CLI TUI e bot nel tuo perimetro.", "Web, CLI TUI and bots inside your perimeter."),
+      "Venticode",
+      t("Dal codice ai test, con i tuoi modelli.", "From code to tests, with your models."),
     ] as [string, string],
     lead: t(
-      "Venticode è l'agente di coding e bot lato server scritto in Rust. Unisce una Web UI e una CLI TUI condivise sullo stile di Pi agent a bot @ventic per Slack, Telegram e GitLab che ricevono menzioni, leggono codice e log via harness e MCP, e trattengono bozze e modifiche in coda di revisione prima di pubblicare.",
-      "Venticode is the centralized, server-side coding and bot agent written in Rust. It pairs a shared Web and CLI TUI in the spirit of Pi agent with @ventic bots for Slack, Telegram and GitLab that pick up mentions, inspect code and logs via harness and MCP, and hold drafts and edits for review before publishing.",
+      "Scegli un modello open weight locale o nel data center aziendale. Lavora dalla GUI o dal terminale, controlla le modifiche e delega attività ai bot. Netter S.r.l. vende Venticode separatamente da Ventic.",
+      "Run an open-weight model locally or in your data center. Work in the GUI or terminal, review changes and delegate tasks to bots. Netter S.r.l. sells Venticode separately from Ventic.",
     ),
-    repoUrl: VENTICODE_REPO_URL,
-    repoLink: t("Esplora il codice su GitHub", "Explore the code on GitHub"),
+    more: t("Funzionalità e prezzi", "Features and pricing"),
     shotsLabel: t("Schermate reali di Venticode", "Real Venticode screens"),
     shots: [
       {
@@ -109,7 +104,7 @@ export function venticode(lang: Lang) {
       inLink: t("HTTPS · SSE senza buffer", "HTTPS · unbuffered SSE"),
       server: {
         label: t("Venticode Server · Rust", "Venticode Server · Rust"),
-        badge: "Source-available",
+        badge: "Venticode",
         items: [
           t("Sessioni, policy e approvazioni su PostgreSQL", "Sessions, policies and approvals in PostgreSQL"),
           t("Trascrizioni, diff e output cifrati AES-256-GCM su S3", "Transcripts, diffs and output encrypted AES-256-GCM in S3"),
@@ -182,11 +177,11 @@ export function venticode(lang: Lang) {
       {
         icon: "globe",
         tone: "jade",
-        tag: "Source-available",
-        title: t("Libero da lock-in, standalone o con Ventic", "Zero lock-in, standalone or with Ventic"),
+        tag: "Standalone",
+        title: t("Una licenza per sessione simultanea", "One seat per concurrent session"),
         body: t(
-          "Puoi consultare il codice e installare Venticode sulla tua infrastruttura per uso aziendale interno. Dentro Ventic eredita automaticamente host per workspace, SSO, quote prepagate, filtro PII e routing Switchyard.",
-          "You can inspect the code and self-host Venticode for internal business use. Inside Ventic it automatically inherits per-workspace hosts, SSO, prepaid quotas, PII masking and Switchyard routing.",
+          "Ogni sessione TUI nativa o GUI desktop occupa una postazione. CLI, browser e VS Code sono esclusi. Il mobile è incluso senza limiti e non usa Licman.",
+          "Each native TUI or desktop GUI session uses one seat. CLI, browser and VS Code are excluded. Unlimited mobile access is included and does not use Licman.",
         ),
       },
     ] as VenticodeAdvantage[],
@@ -240,34 +235,6 @@ export function venticode(lang: Lang) {
           ),
         },
       ],
-    },
-
-    deploy: {
-      standalone: {
-        tag: VENTICODE_LICENSE_NAME,
-        title: t("Usa Venticode in autonomia (Standalone)", "Run Venticode standalone"),
-        body: t(
-          "Compili ed esegui il servizio Rust venticode e il runner venticode-harness sulla tua infrastruttura con PostgreSQL, S3 e qualsiasi provider OpenAI o Anthropic (anche modelli locali). Stessa Web UI WASM, stessa CLI TUI e stesso connettore bot Apache Camel.",
-          "Build and run the Rust venticode service and venticode-harness runner on your own infrastructure with PostgreSQL, S3 and any OpenAI- or Anthropic-compatible endpoint (including local models). Same WASM Web UI, same CLI TUI and same Apache Camel bot connector.",
-        ),
-        license: t(
-          "L’uso aziendale interno è consentito. Mantieni il logo originale, chiedi autorizzazione scritta prima di redistribuire sorgenti o binari e invia le modifiche al repository ufficiale tramite pull request prima di usarle in produzione.",
-          "Internal business use is permitted. Keep the original logo, obtain written permission before redistributing source or binaries, and submit changes to the official repository by pull request before using them in production.",
-        ),
-        cmd: "venticode-tui --standalone https://code.example.org",
-        cta: t("Leggi la licenza", "Read the license"),
-        guide: t("Guida di installazione passo passo", "Step-by-step install guide"),
-      },
-      ventic: {
-        tag: t("Incluso nella distribuzione Ventic", "Included in the Ventic distribution"),
-        title: t("Attivalo dentro Ventic (Multi-tenant)", "Enable it inside Ventic (Multi-tenant)"),
-        body: t(
-          "In modalità Ventic ogni workspace ottiene il proprio host isolato (<workspace>.code.<domain>) con handoff a ticket monouso dal portale, SSO aziendale, budget per team, mascheramento PII reversibile e routing Switchyard sui tuoi modelli cloud, neocloud o on-prem.",
-          "In Ventic mode every workspace gets its own isolated host (<workspace>.code.<domain>) with one-time ticket handoff from the portal, company SSO, team budgets, reversible PII masking and Switchyard routing across your cloud, neocloud or on-prem models.",
-        ),
-        cmd: "venticode.enabled = true  # <workspace>.code.<domain>",
-      },
-      cta: t("Parliamone in una call tecnica", "Talk about it on a technical call"),
     },
   };
 }

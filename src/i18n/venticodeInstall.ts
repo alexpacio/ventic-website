@@ -1,8 +1,5 @@
 import type { Lang } from "./content";
 import { pick } from "./onprem";
-import { VENTICODE_REPO_URL } from "./venticode";
-
-export const VENTICODE_RELEASES_URL = `${VENTICODE_REPO_URL}/releases/latest`;
 
 export interface InstallStep {
   n: string;
@@ -16,38 +13,19 @@ export function venticodeInstall(lang: Lang) {
   const t = pick(lang);
 
   return {
-    releasesUrl: VENTICODE_RELEASES_URL,
-    repoUrl: VENTICODE_REPO_URL,
     copy: t("Copia", "Copy"),
     copied: t("Copiato", "Copied"),
 
     jump: {
       server: t("01 · Parte server", "01 · Server side"),
       client: t("02 · Parti client", "02 · Client side"),
-      releases: t("Scarica dalle GitHub Releases", "Download from GitHub Releases"),
-      repo: t("Apri repository GitHub", "Open GitHub repository"),
     },
-
-    artifacts: {
-      plate: t("Artefatti precompilati · CI GitHub", "Prebuilt artifacts · GitHub CI"),
-      title: t(
-        "Un archivio pronto per ogni piattaforma, con checksum SHA-256.",
-        "One ready-to-run archive per platform, with SHA-256 checksums.",
-      ),
-      lead: t(
-        "Ogni release taggata su GitHub pubblica i binari compilati (venticode, venticode-harness, venticode-tui) e l'app web già assemblata (web/dist/) in un unico pacchetto per piattaforma, accompagnati dal file SHA256SUMS. Non serve compilare Rust né Node.js.",
-        "Every tagged GitHub release ships the compiled binaries (venticode, venticode-harness, venticode-tui) together with the built web app (web/dist/) in a single archive per platform, accompanied by SHA256SUMS. No Rust or Node.js build required.",
-      ),
-      contentsLabel: t("Contenuto di ogni archivio:", "Included in every archive:"),
-      contents: ["venticode", "venticode-harness", "venticode-tui", "web/dist/"],
-      items: [
-        { os: "Linux x64", file: "venticode-linux-x64.tar.gz", role: t("Server · Harness · CLI TUI", "Server · Harness · CLI TUI") },
-        { os: "macOS Apple Silicon", file: "venticode-macos-arm64.tar.gz", role: t("Harness · CLI TUI · Server", "Harness · CLI TUI · Server") },
-        { os: "macOS Intel", file: "venticode-macos-x64.tar.gz", role: t("Harness · CLI TUI · Server", "Harness · CLI TUI · Server") },
-        { os: "Windows x64", file: "venticode-windows-x64.zip", role: t("Harness · CLI TUI · Server", "Harness · CLI TUI · Server") },
-      ],
-    },
-
+    activate: t("Attivazione", "Activation"),
+    instructions: t(
+      "Installa il pacchetto Standalone per il tuo sistema. Al primo avvio della GUI desktop o della TUI inserisci la chiave di Licman. Per attivare da terminale su Linux usa venticode-standalone --license-activate. La verifica della licenza richiede Internet anche con un modello locale.",
+      "Install the Standalone package for your system. Enter your Licman key when you first open the desktop GUI or native TUI. On Linux, run venticode-standalone --license-activate to activate from a terminal. Licence validation requires internet access even when using a local model.",
+    ),
+    central: t("Installazione centralizzata", "Centralised deployment"),
     server: {
       id: "server",
       num: "01",
@@ -79,12 +57,10 @@ export function venticodeInstall(lang: Lang) {
           n: "01",
           title: t("Scarica l'archivio dalla release e verifica lo SHA-256", "Download the release archive and verify SHA-256"),
           body: t(
-            "Prendi il pacchetto precompilato Linux x64 e il file SHA256SUMS dall'ultima release su GitHub, verifica l'integrità ed estrai binari e frontend in /opt/venticode.",
-            "Fetch the prebuilt Linux x64 archive and SHA256SUMS from the latest GitHub release, verify integrity and extract binaries and web assets into /opt/venticode.",
+            "Prendi il pacchetto precompilato Linux x64 e il file SHA256SUMS della distribuzione centralizzata, verifica l'integrità ed estrai binari e frontend in /opt/venticode.",
+            "Fetch the prebuilt Linux x64 archive and SHA256SUMS for the centralised deployment, verify integrity and extract binaries and web assets into /opt/venticode.",
           ),
-          code: `curl -fSLO ${VENTICODE_RELEASES_URL}/download/venticode-linux-x64.tar.gz
-curl -fSLO ${VENTICODE_RELEASES_URL}/download/SHA256SUMS
-sha256sum --ignore-missing -c SHA256SUMS
+          code: `sha256sum --ignore-missing -c SHA256SUMS
 sudo mkdir -p /opt/venticode
 sudo tar -xzf venticode-linux-x64.tar.gz -C /opt/venticode`,
         },
@@ -148,11 +124,6 @@ export VENTICODE_LLM_API_KEY="sk-..."`,
             "Per usare le menzioni @ventic, avvia il connettore Apache Camel sullo stesso host o network namespace (ascolta solo su 127.0.0.1:4190). Poi apri Connessioni bot nella Web UI per inserire credenziali, completare Slack OAuth (/oauth/slack) e collegare gli account.",
             "To enable @ventic mentions, run the Apache Camel connector on the same host or network namespace (listening only on 127.0.0.1:4190). Then open Bot connections in the Web UI to add credentials, complete Slack OAuth (/oauth/slack) and link member identities.",
           ),
-          code: `git clone ${VENTICODE_REPO_URL}.git
-cd venticode
-docker build -t venticode-connector -f connector/Dockerfile connector/
-docker run -d --name venticode-connector --network host venticode-connector
-# Per GitLab self-managed aggiungi: -e GITLAB_ORIGIN=https://gitlab.example.org`,
           note: t(
             "Se installi Venticode dentro la distribuzione Ventic (VENTICODE_MODE=ventic), basta abilitare venticode.enabled nel chart: host per workspace, SSO e connettore vengono gestiti dal cluster.",
             "When running inside the Ventic distribution (VENTICODE_MODE=ventic), just enable venticode.enabled in the chart: per-workspace hosts, SSO and the connector are managed by the cluster.",
@@ -195,13 +166,10 @@ docker run -d --name venticode-connector --network host venticode-connector
             "Grab the matching prebuilt release archive on Linux, macOS (Apple Silicon or Intel) or Windows and verify the checksum.",
           ),
           code: `# macOS Apple Silicon (sostituisci con linux-x64 o macos-x64 se serve)
-curl -fSLO ${VENTICODE_RELEASES_URL}/download/venticode-macos-arm64.tar.gz
-curl -fSLO ${VENTICODE_RELEASES_URL}/download/SHA256SUMS
 shasum -a 256 --ignore-missing -c SHA256SUMS
 tar -xzf venticode-macos-arm64.tar.gz
 
 # Windows (PowerShell)
-Invoke-WebRequest ${VENTICODE_RELEASES_URL}/download/venticode-windows-x64.zip -OutFile venticode.zip
 Expand-Archive venticode.zip -DestinationPath .\\venticode`,
         },
         {

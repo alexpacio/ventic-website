@@ -26,7 +26,7 @@ for (const { lang, home, pre, demo, pages, h2 } of langs) {
   test(`home is a landing page linking to the split pages (${lang})`, async ({ page }) => {
     await page.goto(`${home}?nolocale=1`);
     for (const slug of ['why-ventic', 'how-it-works', 'platform', 'on-premise']) {
-      await expect(page.locator(`#esplora a[href="${pre}/${slug}/"]`), slug).toHaveCount(1);
+      await expect(page.locator(`.bar .pop a[href="${pre}/${slug}/"]`), slug).toHaveCount(1);
     }
     // sections that moved out must not be on the home any more
     for (const id of ['#perche', '#why', '#stack', '#sotto-il-cofano', '#schemi', '#on-premise']) {
@@ -43,7 +43,7 @@ for (const { lang, home, pre, demo, pages, h2 } of langs) {
     await expect(page.locator('.bar .pop').first()).toBeHidden();
     await product.click();
     await expect(product).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.locator('.bar .pop').first().locator('a')).toHaveCount(4);
+    await expect(page.locator('.bar .pop').first().locator('a')).toHaveCount(6);
     await expect(page.locator(`.bar .pop a[href="${how}"]`)).toHaveAttribute('aria-current', 'page');
     await expect(product).toHaveAttribute('data-active', 'true');
     await page.keyboard.press('Escape');
