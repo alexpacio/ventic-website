@@ -239,6 +239,7 @@ export function navGroups(lang: Lang): NavGroup[] {
       ],
     },
     { label: p.venticode.nav, href: pagePath(lang, "venticode") },
+    { label: "Ventirender", href: `${pre}/ventirender/` },
     { label: t("Prezzi", "Pricing"), href: `${pre}/pricing/` },
     {
       label: t("Installa", "Deploy"),

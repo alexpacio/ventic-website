@@ -1,0 +1,106 @@
+---
+import type { Lang } from "../../i18n/content";
+import { pick } from "../../i18n/onprem";
+import { ventirender } from "../../i18n/ventirender";
+import Icon from "../Icon.astro";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = pick(lang);
+const { steps } = ventirender(lang);
+const enlarge = t("Ingrandisci schermata", "Enlarge screenshot");
+---
+<div class="tour">
+  <div class="steps" role="group" aria-label={t("Schermate dell’app", "App screenshots")}>
+    {steps.map((step, i) => (
+      <button type="button" aria-pressed={i === 0 ? "true" : "false"}>
+        <span>0{i + 1}</span> {step.title}
+        <Icon name="arrow" stroke="currentColor" size={20} />
+      </button>
+    ))}
+  </div>
+  <div class="screens" aria-live="polite">
+    {steps.map((step, i) => (
+      <figure hidden={i !== 0}>
+        <a href={`/ventirender/${step.file}.webp`} aria-label={`${enlarge} · ${step.title}`}>
+          <img width="2160" height="1350" loading="lazy" src={`/ventirender/${step.file}.webp`} alt={`Ventirender · ${step.title}`} />
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6.5 10h7M10 6.5v7"/></svg>
+        </a>
+        <figcaption>{step.body}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <dialog aria-label={enlarge}>
+    <button class="dismiss" type="button" aria-label={t("Chiudi", "Close")}><Icon name="cross" stroke="currentColor" /></button>
+    <div class="detail">
+      <button type="button" aria-label="Zoom" aria-pressed="false">
+        <img alt="" width="2160" height="1350" />
+      </button>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  const tour = document.querySelector<HTMLElement>(".tour")!;
+  const steps = tour.querySelectorAll<HTMLButtonElement>(".steps button");
+  const figures = tour.querySelectorAll("figure");
+  const modal = tour.querySelector("dialog")!;
+  const image = modal.querySelector("img")!;
+  const zoom = modal.querySelector<HTMLButtonElement>(".detail button")!;
+  zoom.addEventListener("click", () => {
+    zoom.setAttribute("aria-pressed", String(zoom.getAttribute("aria-pressed") !== "true"));
+  });
+  modal.addEventListener("close", () => zoom.setAttribute("aria-pressed", "false"));
+  steps.forEach((step, i) => {
+    step.addEventListener("click", () => {
+      figures.forEach((figure, index) => {
+        figure.hidden = index !== i;
+        steps[index].setAttribute("aria-pressed", String(index === i));
+      });
+      step.scrollIntoView({ block: "nearest", inline: "center" });
+    });
+    const link = figures[i].querySelector("a")!;
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      image.src = link.href;
+      image.alt = link.querySelector("img")!.alt;
+      modal.showModal();
+    });
+  });
+  modal.querySelector("button")!.addEventListener("click", () => modal.close());
+</script>
+
+<style>
+  .tour { display: grid; grid-template-columns: 23% 1fr; gap: 5%; align-items: start; }
+  .steps { display: grid; }
+  .steps button { display: flex; gap: 18px; align-items: center; padding: 14px 10px 14px 0; border-bottom: 1px solid var(--line); font-size: clamp(16px,1.35vw,20px); color: var(--fg-dim); }
+  .steps button span { font-size: 13px; font-variant-numeric: tabular-nums; }
+  .steps button :global(svg) { margin-left: auto; opacity: 0; }
+  .steps button[aria-pressed="true"] { border-color: var(--amber); color: var(--amber); }
+  .steps button[aria-pressed="true"] :global(svg) { opacity: 1; }
+  .steps button:hover { color: white; }
+  figure { margin: 0; }
+  figure a { display: block; position: relative; border: 1px solid var(--line); cursor: zoom-in; }
+  figure a svg { position: absolute; top: 10px; right: 10px; background: var(--ink); color: #fff; padding: 8px; box-sizing: content-box; }
+  figure a:hover svg { color: var(--amber); }
+  img { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 20px; font-size: 17px; color: var(--fg-dim); max-width: 77ch; min-height: 3.2em; }
+  dialog { width: min(96vw, (100dvh - 100px) * 1.6); }
+  .detail { max-height: calc(100dvh - 100px); overflow: auto; }
+  .detail button { display: block; width: 100%; cursor: zoom-in; }
+  .detail button[aria-pressed="true"] { width: 2160px; cursor: zoom-out; }
+  :global(html:not(.js)) .tour { display: block; }
+  :global(html:not(.js)) .steps { display: none; }
+  :global(html:not(.js)) figure { display: block; margin-bottom: 30px; }
+  @media (max-width: 1100px) {
+    .steps button { padding-block: 11px; }
+  }
+  @media (max-width: 900px) {
+    .tour { display: block; }
+    .steps { display: flex; gap: 20px; overflow-x: auto; margin-bottom: 18px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+    .steps button { white-space: nowrap; gap: 6px; padding: 10px 0; }
+    .steps button :global(svg) { display: none; }
+    figure a svg { width: 16px; height: 16px; right: 4px; top: 4px; padding: 6px; }
+    figcaption { font-size: 15px; min-height: 6.4em; margin-top: 12px; }
+  }
+</style>

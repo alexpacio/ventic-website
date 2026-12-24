@@ -1,0 +1,273 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Nav from "../Nav.astro";
+import Footer from "../Footer.astro";
+import Icon from "../Icon.astro";
+import Comparison from "./Comparison.astro";
+import Tour from "./Tour.astro";
+import type { Lang } from "../../i18n/content";
+import { homePath } from "../../i18n/pages";
+import { contactPath } from "../../i18n/contact";
+import { pick } from "../../i18n/onprem";
+import { ventirender } from "../../i18n/ventirender";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = pick(lang);
+const c = ventirender(lang);
+const video = `/video/ventirender-promo-${lang}.mp4`;
+const watch = t("Guarda il video", "Watch video");
+const benefits = [
+  [t("Parti da ciò che hai", "Start with what you have"), t("Schizzi, foto o viste CAD", "Sketches, photos or CAD views")],
+  [t("Materiali e luci", "Materials and lighting"), t("Controllo punto per punto", "Point-by-point control")],
+  [t("Render fino a 8K", "Up to 8K renders"), t("Per presentazioni e stampa", "For presentations and print")],
+  [t("Video fino a 4K", "Up to 4K video"), t("Movimenti di camera su misura", "Custom camera movements")],
+];
+---
+<Layout lang={lang} title={c.title} description={c.lead} image="/ventirender/render.jpg" imageWidth={1200} imageHeight={748} imageAlt={c.scenes[0].alt}
+  breadcrumbs={[{ name: "Home", href: homePath(lang) }, { name: "Ventirender", href: Astro.url.pathname }]}>
+  <Nav lang={lang} />
+  <main id="main" class="vr on-dark">
+    <section class="sec sec--dark">
+      <div class="wrap hero">
+        <div>
+          <span class="plate"><img src="/ventirender/marchio.png" alt="" width="31" height="31" />Ventirender · {t("Rendering AI per interni", "AI rendering for interiors")}</span>
+          <h1 class="h2-big">{t("Dallo schizzo", "From sketch")}<br /><span class="h-accent">{t("al render.", "to render.")}</span></h1>
+          <p class="lead">{c.lead}</p>
+          <a class="btn btn--a play" href={video} aria-haspopup="dialog">{watch} <span class="arr" aria-hidden="true">→</span></a>
+          <div class="links">
+            <a class="arrowlink" href="#tour">{t("Come funziona", "How it works")} <span aria-hidden="true">↓</span></a>
+            <a class="arrowlink" href="#funzioni">{t("Funzioni", "Features")} <span aria-hidden="true">↓</span></a>
+            <a class="arrowlink" href="#requisiti">{t("Requisiti", "Requirements")} <span aria-hidden="true">↓</span></a>
+            <a class="arrowlink" href="#prezzi">{t("Prezzi", "Pricing")} <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <Comparison lang={lang} />
+      </div>
+      <div class="wrap">
+        <div class="hairgrid benefits">
+          {benefits.map(([title, body]) => <div><p class="cell-t">{title}</p><p class="cell-b">{body}</p></div>)}
+        </div>
+      </div>
+    </section>
+
+    <section id="tour" class="sec sec--tint">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="plate">{t("Come funziona", "How it works")}</span>
+            <h2 class="h2">{t("Dentro Ventirender", "Inside Ventirender")}</h2>
+          </div>
+          <p class="shead-lead">{t("Un’app per Mac e Windows pensata per architetti, geometri e interior designer. Imposti lo stile una volta e lo ritrovi in ogni vista, dalla prima bozza al video da presentare al cliente.", "A Mac and Windows app for architects, surveyors and interior designers. Set the style once and carry it across every view, from the first draft to the video you present to your client.")}</p>
+        </div>
+        <Tour lang={lang} />
+      </div>
+    </section>
+
+    <section id="funzioni" class="sec">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="plate">{t("Funzioni", "Features")}</span>
+            <h2 class="h2">{t("Cosa puoi fare, nel dettaglio", "What you can do, in detail")}</h2>
+          </div>
+          <p class="shead-lead">{t("Decidi tu quanto lasciare all’AI: ogni materiale, luce e modifica si controlla dal disegno.", "You decide how much to leave to AI: every material, light and edit is controlled from the drawing.")}</p>
+        </div>
+        {c.features.map((group) => (
+          <div class="feature">
+            <h3 class="h3">{group.title}</h3>
+            <div class="items">
+              {group.items.map(([title, body]) => <article><h4 class="cell-t">{title}</h4><p class="cell-b">{body}</p></article>)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="sec sec--tint">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="plate">{t("Esempi", "Examples")}</span>
+            <h2 class="h2">{t("Fai vedere al cliente cosa cambia", "Show your client what changes")}</h2>
+          </div>
+        </div>
+        <div class="two">
+          <article>
+            <img class="photo" loading="lazy" src="/ventirender/cucina.webp" width="2000" height="1246" alt={t("Cucina con isola in marmo e pavimento in rovere", "Kitchen with a marble island and oak flooring")} />
+            <h3 class="card-title">{t("Una cucina già al primo sopralluogo", "A kitchen proposal from the first site visit")}</h3>
+            <p class="body">{t("Scatta una foto della stanza al grezzo e descrivi la cucina che hai in mente. Puoi mostrare al cliente come sta l’isola davanti alla vetrata prima ancora di costruire un modello 3D.", "Take a photo of the unfinished room and describe the kitchen you have in mind. Show your client how an island would look by the window before building a 3D model.")}</p>
+          </article>
+          <article>
+            <img class="photo" loading="lazy" src="/ventirender/poltrona-verde.webp" width="1248" height="780" alt={t("Poltrona verde bosco accanto al divano avorio", "Forest green armchair next to the ivory sofa")} />
+            <h3 class="card-title">{t("«E se la poltrona fosse verde?»", "“What if the armchair were green?”")}</h3>
+            <p class="body">{t("Seleziona la poltrona e descrivi il nuovo rivestimento. Cambia il tessuto, mentre il divano, le luci e l’inquadratura restano identici. Confronta le varianti con il cliente e porta in alta risoluzione solo quella che sceglie.", "Select the armchair and describe the new upholstery. The fabric changes while the sofa, lighting and framing stay the same. Compare versions with your client and export only their favourite at high resolution.")}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai" class="sec">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="plate">{t("Modelli AI", "AI models")}</span>
+            <h2 class="h2">{t("A ogni fase il suo modello", "The right model for each step")}</h2>
+          </div>
+          <p class="shead-lead">{t("Prova più idee con un modello economico, poi scegli quello più adatto a rendere le venature del marmo o la trama del tessuto. Il progetto e i riferimenti restano gli stessi.", "Explore ideas with a low-cost model, then choose one that brings out the grain of marble or the weave of a fabric. Your project and references stay together.")}</p>
+        </div>
+        <div class="hairgrid three">
+          <article>
+            <h3 class="card-title">OpenRouter</h3>
+            <p class="body">{t("Collega il tuo account e scegli qualsiasi modello del catalogo compatibile con l’operazione. Il catalogo si aggiorna ogni giorno, con prezzi e punteggi di qualità.", "Connect your account and choose any model in the catalogue that supports the task. The catalogue is updated daily with prices and quality scores.")}</p>
+          </article>
+          <article>
+            <h3 class="card-title">{t("Tre profili pronti", "Three ready-made profiles")}</h3>
+            <p class="body">{t("Migliore, Equilibrato o Economico: Ventirender sceglie un modello per ogni attività in base a funzioni, qualità e prezzo. Puoi sempre fissarne uno tu.", "Best, Balanced or Economy: Ventirender picks a model for each task based on capabilities, quality and price. You can always set your own.")}</p>
+          </article>
+          <article>
+            <h3 class="card-title">{t("Modelli locali", "Local models")} <small>{t("In programma", "Planned")}</small></h3>
+            <p class="body">{t("In futuro potrai collegare anche modelli di generazione in esecuzione sul tuo computer o sull’infrastruttura del tuo studio.", "In future, you’ll also be able to connect generative models running on your computer or your studio’s infrastructure.")}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="requisiti" class="sec sec--tint">
+      <div class="wrap">
+        <div class="shead">
+          <div>
+            <span class="plate">{t("Requisiti", "Requirements")}</span>
+            <h2 class="h2">{t("Serve un sistema recente", "You need a recent system")}</h2>
+          </div>
+          <p class="shead-lead">{t("La selezione degli oggetti e la stima della profondità girano sul tuo computer. Per questo Ventirender usa i motori AI delle ultime versioni di macOS e Windows.", "Object selection and depth estimation run on your computer. That is why Ventirender relies on the AI engines in the latest versions of macOS and Windows.")}</p>
+        </div>
+        <div class="two">
+          {c.requirements.map((system) => (
+            <div class="panel system">
+              <h3 class="h3">{system.title}</h3>
+              <dl>{system.rows.map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+            </div>
+          ))}
+        </div>
+        <p class="body note">{t("Su entrambi servono una connessione a Internet e un account OpenRouter con credito per generare immagini e video. L’interfaccia dell’app è in italiano.", "Both need an internet connection and an OpenRouter account with credit to generate images and video. The app interface is currently in Italian.")}</p>
+      </div>
+    </section>
+
+    <section id="prezzi" class="sec">
+      <div class="wrap pricing">
+        <div>
+          <span class="plate">{t("Prezzi", "Pricing")}</span>
+          <h2 class="h2">{t("Quanto costa un progetto?", "How much does a project cost?")}</h2>
+          <p class="lead">{t("La licenza copre il software. I consumi AI si pagano a parte su OpenRouter. Prima di ogni richiesta vedi la stima e puoi fissare un limite di spesa per il progetto.", "The licence covers the software. AI usage is billed separately through OpenRouter. See an estimate before each request and set a spending limit for the project.")}</p>
+          <p class="example">{t("Nell’esempio dell’app, 4 bozze, 3 modifiche e un render finale in 4K costano circa 0,45 $. Il costo varia in base al modello e alla risoluzione.", "In the app example, 4 drafts, 3 edits and one final 4K render cost about $0.45. Costs vary by model and resolution.")}</p>
+        </div>
+        <div class="panel panel--warm quote">
+          <span class="plate">{t("Licenza Ventirender · Prezzo di lancio", "Ventirender licence · Launch price")}</span>
+          <p class="rate"><strong class="price">{t("4,95 €", "€4.95")}</strong> {t("al mese", "per month")}</p>
+          <p class="body">{t("Fino al 1° maggio 2027, poi 9,95 € al mese.", "Until 1 May 2027, then €9.95 per month.")}</p>
+          <a class="btn btn--a" href={contactPath(lang)}>{t("Richiedi Ventirender", "Request Ventirender")} <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="sec sec--tint-top">
+      <div class="wrap">
+        <div class="shead"><h2 class="h2">{t("Domande frequenti", "Frequently asked questions")}</h2></div>
+        {c.questions.map(([question, answer]) => (
+          <details>
+            <summary>{question}</summary>
+            <p class="body">{answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <dialog class="film" aria-label={watch}>
+      <button type="button" class="dismiss" aria-label={t("Chiudi", "Close")}><Icon name="cross" stroke="currentColor" /></button>
+      <video src={video} controls playsinline preload="none" width="1080" height="1350" aria-label={watch}></video>
+    </dialog>
+  </main>
+  <Footer lang={lang} />
+</Layout>
+
+<script>
+  const film = document.querySelector<HTMLDialogElement>(".film")!;
+  const video = film.querySelector("video")!;
+  document.querySelector(".play")!.addEventListener("click", (event) => {
+    event.preventDefault();
+    film.showModal();
+    video.play().catch(() => { /* Native controls remain available. */ });
+  });
+  film.querySelector("button")!.addEventListener("click", () => film.close());
+  film.addEventListener("close", () => video.pause());
+  document.querySelectorAll<HTMLDialogElement>(".vr dialog").forEach(modal => {
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) modal.close();
+    });
+  });
+</script>
+
+<style>
+  /* The site's dark tokens, with amber in place of cobalt for actions. */
+  .vr {
+    --accent: var(--amber);
+    --accent-deep: #ffba59;
+    --accent-mid: var(--amber);
+    --on-accent: #161616;
+    background: var(--ink);
+  }
+  :global(:where(.vr) button) { font: inherit; border: 0; padding: 0; background: none; color: inherit; cursor: pointer; }
+  .sec { scroll-margin-top: 60px; }
+  .hero { display: grid; align-items: center; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 82px); }
+  h1 { margin: 22px 0; font-size: clamp(46px, 5vw, 78px); letter-spacing: -.045em; }
+  .hero .lead { max-width: 46ch; margin-bottom: 30px; }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 12px; }
+  .benefits { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(40px, 5vw, 72px); }
+  .benefits > div { padding: 22px 24px; }
+  .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 20px 32px; padding: 32px 0 36px; border-top: 1px solid var(--line); }
+  .feature:last-child { border-bottom: 1px solid var(--line); }
+  .items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; }
+  .items p { margin-top: 8px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .photo { display: block; width: 100%; height: auto; aspect-ratio: 1.8; object-fit: cover; border: 1px solid var(--line-soft); margin-bottom: 22px; }
+  article .body { margin-top: 10px; }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .three > article { padding: clamp(22px, 2.4vw, 36px); }
+  small { font-size: 13px; font-weight: 400; margin-left: 6px; color: var(--amber); }
+  .system { padding: clamp(22px, 2.4vw, 36px); background: var(--ink); }
+  dl { margin: 20px 0 0; }
+  dl > div { display: grid; grid-template-columns: minmax(90px, 1fr) 3fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line-soft); }
+  dt { color: var(--fg-mid); font-size: 15px; }
+  dd { margin: 0; color: var(--fg-strong); }
+  .note { margin-top: 24px; max-width: 82ch; }
+  .pricing { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(350px, 1fr); align-items: start; gap: clamp(32px, 6vw, 100px); }
+  .pricing .h2 { margin: 18px 0; }
+  .example { margin-top: 24px; padding-left: 20px; border-left: 2px solid var(--amber); max-width: 70ch; }
+  .quote { padding: clamp(22px, 3vw, 44px); }
+  .rate { margin: 24px 0 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+  .price { font-size: clamp(50px, 5vw, 72px); }
+  .quote .btn { width: 100%; margin-top: 26px; }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { display: flex; align-items: center; gap: 20px; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.3; padding: 20px 0; color: var(--fg-strong); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; margin-left: auto; }
+  details[open] summary::after { content: "−"; }
+  details[open] summary, summary:hover { color: var(--accent); }
+  details p { max-width: 82ch; padding-bottom: 24px; }
+  :global(html:has(.vr dialog[open])) { overflow: hidden; }
+  .vr :global(dialog) { padding: 0; border: 0; background: transparent; overflow: visible; max-width: 96vw; max-height: 96dvh; color: #fff; }
+  .vr :global(dialog::backdrop) { background: #0b0c0eed; }
+  .vr :global(.dismiss) { position: absolute; right: 0; top: -46px; width: 40px; height: 40px; display: grid; place-items: center; background: var(--deck); }
+  .film { width: min(94vw, (100dvh - 106px) * .8); }
+  video { display: block; width: 100%; height: auto; background: #000; }
+  @media (max-width: 1000px) {
+    .feature { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 860px) {
+    .hero, .pricing, .two, .three, .items { grid-template-columns: minmax(0, 1fr); }
+    .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .benefits > div { padding: 16px; }
+  }
+</style>

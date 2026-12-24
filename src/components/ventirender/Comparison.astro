@@ -1,0 +1,138 @@
+---
+import type { Lang } from "../../i18n/content";
+import { pick } from "../../i18n/onprem";
+import { ventirender } from "../../i18n/ventirender";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = pick(lang);
+const { scenes } = ventirender(lang);
+const image = (name: string) => `/ventirender/${name}.webp`;
+const expand = t("Ingrandisci il confronto", "Enlarge comparison");
+const close = t("Chiudi", "Close");
+---
+<div class="comparison">
+  <div class="viewer">
+    <div class="frame" style={`--split:${scenes[0].split}%`}>
+      {scenes.map((scene, i) => (
+        <div class="scene" hidden={i !== 0}>
+          <img src={image(scene.after)} alt={scene.alt} fetchpriority={i === 0 ? "high" : "auto"} loading={i === 0 ? "eager" : "lazy"} />
+          <img class="before" src={image(scene.before)} alt="" fetchpriority={i === 0 ? "high" : "auto"} loading={i === 0 ? "eager" : "lazy"} />
+          <span class="tag">{scene.labels[0]}</span>
+          <span class="tag right">{scene.labels[1]}</span>
+        </div>
+      ))}
+      <div class="divider" aria-hidden="true">
+        <span>
+          <svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 5 5 5M17 6l5 5-5 5"/></svg>
+        </span>
+      </div>
+      <input type="range" min="0" max="100" value={scenes[0].split} aria-label={t("Confronta prima e dopo", "Compare before and after")} />
+      <button class="expand" type="button" aria-label={expand} data-open={expand} data-close={close}>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/>
+          <path d="m5 5 14 14m0-14L5 19"/>
+        </svg>
+      </button>
+    </div>
+    <div class="options" role="group" aria-label={t("Esempi di render", "Render examples")}>
+      {scenes.map((scene, i) => (
+        <button type="button" aria-pressed={i === 0 ? "true" : "false"} data-split={scene.split}>
+          <img src={image(i === 2 ? scene.after : scene.before)} alt="" width="56" height="36" loading="lazy" />
+          {scene.title}
+        </button>
+      ))}
+    </div>
+  </div>
+  <dialog aria-label={t("Confronto a tutto schermo", "Full screen comparison")}></dialog>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>(".comparison")!;
+  const viewer = root.querySelector<HTMLElement>(".viewer")!;
+  const frame = viewer.querySelector<HTMLElement>(".frame")!;
+  const slides = viewer.querySelectorAll<HTMLElement>(".scene");
+  const buttons = viewer.querySelectorAll<HTMLButtonElement>("[data-split]");
+  const range = viewer.querySelector("input")!;
+  function update() {
+    frame.style.setProperty("--split", range.value + "%");
+    const labels = frame.querySelectorAll(".scene:not([hidden]) .tag");
+    range.setAttribute("aria-valuetext", `${labels[0].textContent} ${range.value}%, ${labels[1].textContent} ${100 - range.valueAsNumber}%`);
+  }
+  update();
+  range.addEventListener("input", update);
+  buttons.forEach((button, index) => {
+    button.addEventListener("click", () => {
+      buttons.forEach((b, i) => {
+        b.setAttribute("aria-pressed", String(i === index));
+        slides[i].hidden = i !== index;
+      });
+      range.value = button.dataset.split!;
+      update();
+    });
+  });
+  const modal = root.querySelector("dialog")!;
+  const expand = viewer.querySelector<HTMLButtonElement>(".expand")!;
+  expand.addEventListener("click", () => {
+    if (modal.open) return modal.close();
+    root.style.height = viewer.offsetHeight + "px";
+    modal.append(viewer);
+    expand.setAttribute("aria-label", expand.dataset.close!);
+    modal.showModal();
+  });
+  modal.addEventListener("close", () => {
+    root.prepend(viewer);
+    root.style.removeProperty("height");
+    expand.setAttribute("aria-label", expand.dataset.open!);
+    expand.focus({ preventScroll: true });
+  });
+</script>
+
+<style>
+  .comparison { min-width: 0; padding-right: 14px; }
+  /* same offset block as the Venticode hero */
+  .comparison > .viewer .frame { box-shadow: 14px 14px var(--amber); }
+  .frame { position: relative; aspect-ratio: 1.53; overflow: hidden; background: var(--deck); border: 1px solid var(--line); isolation: isolate; }
+  .scene img, input { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .before { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+  .tag, .expand { position: absolute; background: #0b0c0ed9; color: #fff; }
+  .tag { top: 18px; left: 18px; padding: 6px 13px; font-size: 13px; line-height: 1.4; }
+  .right { left: auto; right: 18px; }
+  .divider { position: absolute; left: var(--split); top: 0; bottom: 0; width: 2px; background: white; translate: -50%; box-shadow: 0 0 6px #0003; }
+  .divider span, .expand { display: grid; place-items: center; }
+  .divider span { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 48px; aspect-ratio: 1; background: var(--amber); color: #161616; transition: scale .2s; }
+  input { appearance: none; opacity: 0; cursor: ew-resize; margin: 0; touch-action: pan-y; }
+  input::-webkit-slider-thumb { appearance: none; width: 1px; }
+  input::-moz-range-thumb { width: 1px; border: 0; }
+  .frame:has(input:focus-visible) { outline: 2px solid var(--amber); outline-offset: 4px; }
+  .frame:has(input:hover) .divider span { scale: 1.08; }
+  .expand { bottom: 16px; right: 16px; width: 38px; height: 38px; }
+  .expand:hover { background: #393939; }
+  .expand path:last-child, dialog[open] .expand path:first-child { display: none; }
+  dialog[open] .expand path:last-child { display: block; }
+  .options { display: flex; justify-content: center; gap: clamp(18px, 2.4vw, 40px); margin-top: 34px; }
+  .options button { display: flex; align-items: center; gap: 11px; font-size: 14px; color: var(--fg-mid); white-space: nowrap; padding-block: 4px; }
+  .options img { object-fit: cover; opacity: .8; }
+  .options button:hover, .options button[aria-pressed="true"] { color: #fff; }
+  .options button[aria-pressed="true"] img { opacity: 1; outline: 2px solid var(--amber); outline-offset: 3px; }
+  dialog { width: min(94vw, (100dvh - 120px) * 1.6); }
+  dialog .frame { aspect-ratio: 1.6; }
+  @media (max-width: 1100px) {
+    .options { gap: 15px; }
+    .options button { gap: 8px; font-size: 13px; }
+    .options img { width: 42px; height: 30px; }
+  }
+  @media (min-width: 801px) and (max-width: 900px) {
+    .options button { font-size: 12px; }
+  }
+  @media (max-width: 600px) {
+    .options { margin-top: 28px; gap: 8px; }
+    .options button { flex: 1 1 0; min-width: 0; flex-direction: column; font-size: 12px; white-space: normal; }
+    .options img { width: 52px; height: 32px; }
+    .frame { aspect-ratio: 1.37; }
+    .divider span { width: 39px; }
+    .tag { font-size: 11px; padding: 5px 9px; top: 10px; left: 10px; }
+    .right { right: 10px; left: auto; }
+    .expand { bottom: 10px; right: 10px; width: 32px; height: 32px; }
+  }
+</style>

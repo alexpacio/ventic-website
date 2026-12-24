@@ -20,6 +20,7 @@ const legal = c.links.slice(4);
       <div class="col">
         <span class="mono lbl">{c.cols[0]}</span>
         <a class="link" href={pagePath(lang, "venticode")}>Venticode Standalone</a>
+        <a class="link" href={lang === "it" ? "/ventirender/" : "/en/ventirender/"}>Ventirender</a>
         {product.map((l) => <a class="link" href={l.href}>{l.label}</a>)}
       </div>
       <div class="col">
