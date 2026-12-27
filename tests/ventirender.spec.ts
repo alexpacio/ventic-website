@@ -14,7 +14,14 @@ for (const lang of ["it", "en"]) {
     await expect(page.locator("#requisiti")).toContainText("Windows 11 24H2");
     await expect(page.locator("#requisiti")).toContainText("macOS 26");
     await expect(page.locator("#prezzi")).toContainText(lang === "it" ? "4,95 €" : "€4.95");
-    await expect(page.locator("#prezzi a")).toHaveAttribute("href", base + "/contatti/");
+    const licman = "https://licman-saas.netter.io/";
+    await expect(page.locator("#prezzi a").first()).toHaveAttribute("href", licman + "showcase?product=ventirender");
+    await expect(page.locator("#prezzi a").last()).toHaveAttribute("href", licman + "app?view=products");
+    const packages = page.locator("#download article a");
+    await expect(packages).toHaveCount(3);
+    for (const [index, end] of [".dmg", "-x64-setup.exe", "-arm64-setup.exe"].entries()) {
+      await expect(packages.nth(index)).toHaveAttribute("href", new RegExp(`/ventic-public-release-artifacts\\.s3\\.fra\\.databucket\\.eu/ventirender/(\\d+\\.\\d+\\.\\d+)/Ventirender-\\1${end}$`));
+    }
     for (const width of [320, 390, 820, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.evaluate(() => document.fonts.ready);

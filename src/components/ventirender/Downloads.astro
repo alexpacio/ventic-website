@@ -1,0 +1,50 @@
+---
+import type { Lang } from "../../i18n/content";
+import { pick } from "../../i18n/onprem";
+import { buyUrl, checksums, demoUrl, ventirenderPackages, version } from "../../i18n/ventirenderOffer";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = pick(lang);
+---
+<section id="download" class="sec sec--tint" aria-labelledby="download-title">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <span class="plate">Ventirender · {version}</span>
+        <h2 class="h2" id="download-title">{t("Scarica Ventirender", "Download Ventirender")}</h2>
+      </div>
+      <p class="shead-lead">{t("Per usarlo serve una chiave di licenza di Licman: la demo gratuita dura 30 giorni su un computer, dal momento in cui la attivi.", "You need a Licman licence key to use it: the free demo lasts 30 days on one computer, from the moment you activate it.")}</p>
+    </div>
+    <ol>
+      <li><strong>{t("Ottieni la chiave", "Get your key")}</strong><p class="body">{t("Registrati su Licman, poi", "Register on Licman, then")} <a href={demoUrl}>{t("prepara la demo", "prepare the demo")}</a> {t("oppure", "or")} <a href={buyUrl}>{t("acquista la licenza", "buy a licence")}</a>.</p></li>
+      <li><strong>{t("Installa l’app", "Install the app")}</strong><p class="body">{t("Scarica il pacchetto per il tuo computer qui sotto.", "Download the package for your computer below.")}</p></li>
+      <li><strong>{t("Attiva il computer", "Activate your computer")}</strong><p class="body">{t("Incolla la chiave nella prima schermata. La licenza si verifica online a ogni avvio.", "Paste the key in the first screen. The licence is checked online at every start.")}</p></li>
+    </ol>
+    <div class="packages">
+      {ventirenderPackages(lang).map((item) => (
+        <article class="panel">
+          <span class="plate">{item.detail} · {item.type} · {item.size}</span>
+          <h3 class="h3">{item.title}</h3>
+          <p class="body">{item.body}</p>
+          <a class="btn btn--a" href={item.href}>{t("Scarica per", "Download for")} {item.title} <span aria-hidden="true">↓</span></a>
+        </article>
+      ))}
+    </div>
+    <a class="arrowlink" href={checksums}>{t("Verifica i download", "Verify downloads")} · SHA-256 <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+<style>
+  #download { scroll-margin-top: 60px; }
+  ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; margin: 0 0 40px; padding: 0; list-style: none; counter-reset: step; }
+  li { counter-increment: step; border-top: 1px solid var(--line); padding-top: 18px; }
+  li strong { font-weight: 500; color: var(--fg-strong); }
+  li strong::before { content: counter(step) ". "; color: var(--accent); }
+  li p { margin: 8px 0 0; }
+  li a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+  .packages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-bottom: 24px; }
+  article { display: flex; flex-direction: column; padding: clamp(22px, 2.4vw, 36px); background: var(--ink); }
+  article h3 { margin: 14px 0; }
+  article p { margin: 0 0 26px; }
+  article .btn { margin-top: auto; padding: 12px 16px; gap: 12px; white-space: normal; }
+  @media (max-width: 860px) { ol, .packages { grid-template-columns: minmax(0, 1fr); } }
+</style>

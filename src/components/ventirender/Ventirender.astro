@@ -5,11 +5,12 @@ import Footer from "../Footer.astro";
 import Icon from "../Icon.astro";
 import Comparison from "./Comparison.astro";
 import Tour from "./Tour.astro";
+import Downloads from "./Downloads.astro";
 import type { Lang } from "../../i18n/content";
 import { homePath } from "../../i18n/pages";
-import { contactPath } from "../../i18n/contact";
 import { pick } from "../../i18n/onprem";
 import { ventirender } from "../../i18n/ventirender";
+import { buyUrl, demoUrl } from "../../i18n/ventirenderOffer";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -34,7 +35,10 @@ const benefits = [
           <span class="plate"><img src="/ventirender/marchio.png" alt="" width="31" height="31" />Ventirender · {t("Rendering AI per interni", "AI rendering for interiors")}</span>
           <h1 class="h2-big">{t("Dallo schizzo", "From sketch")}<br /><span class="h-accent">{t("al render.", "to render.")}</span></h1>
           <p class="lead">{c.lead}</p>
-          <a class="btn btn--a play" href={video} aria-haspopup="dialog">{watch} <span class="arr" aria-hidden="true">→</span></a>
+          <div class="actions">
+            <a class="btn btn--a" href="#download">{t("Prova gratis 30 giorni", "Try it free for 30 days")} <span class="arr" aria-hidden="true">↓</span></a>
+            <a class="btn btn--ghost play" href={video} aria-haspopup="dialog">{watch} <span class="arr" aria-hidden="true">→</span></a>
+          </div>
           <div class="links">
             <a class="arrowlink" href="#tour">{t("Come funziona", "How it works")} <span aria-hidden="true">↓</span></a>
             <a class="arrowlink" href="#funzioni">{t("Funzioni", "Features")} <span aria-hidden="true">↓</span></a>
@@ -150,7 +154,7 @@ const benefits = [
             </div>
           ))}
         </div>
-        <p class="body note">{t("Su entrambi servono una connessione a Internet e un account OpenRouter con credito per generare immagini e video. L’interfaccia dell’app è in italiano.", "Both need an internet connection and an OpenRouter account with credit to generate images and video. The app interface is currently in Italian.")}</p>
+        <p class="body note">{t("Su entrambi servono una connessione a Internet e un account OpenRouter con credito per generare immagini e video. L’interfaccia dell’app è in inglese.", "Both need an internet connection and an OpenRouter account with credit to generate images and video. The app interface is in English.")}</p>
       </div>
     </section>
 
@@ -166,10 +170,14 @@ const benefits = [
           <span class="plate">{t("Licenza Ventirender · Prezzo di lancio", "Ventirender licence · Launch price")}</span>
           <p class="rate"><strong class="price">{t("4,95 €", "€4.95")}</strong> {t("al mese", "per month")}</p>
           <p class="body">{t("Fino al 1° maggio 2027, poi 9,95 € al mese.", "Until 1 May 2027, then €9.95 per month.")}</p>
-          <a class="btn btn--a" href={contactPath(lang)}>{t("Richiedi Ventirender", "Request Ventirender")} <span class="arr" aria-hidden="true">→</span></a>
+          <p class="body">{t("Per computer, IVA esclusa.", "Per computer, VAT excluded.")}</p>
+          <a class="btn btn--a" href={buyUrl}>{t("Acquista su Licman", "Buy on Licman")} <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn btn--ghost" href={demoUrl}>{t("Demo gratuita di 30 giorni", "Free 30-day demo")} <span class="arr" aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
+
+    <Downloads lang={lang} />
 
     <section id="faq" class="sec sec--tint-top">
       <div class="wrap">
@@ -222,6 +230,7 @@ const benefits = [
   .hero { display: grid; align-items: center; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 82px); }
   h1 { margin: 22px 0; font-size: clamp(46px, 5vw, 78px); letter-spacing: -.045em; }
   .hero .lead { max-width: 46ch; margin-bottom: 30px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 12px; }
   .benefits { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(40px, 5vw, 72px); }
   .benefits > div { padding: 22px 24px; }
@@ -248,6 +257,7 @@ const benefits = [
   .rate { margin: 24px 0 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
   .price { font-size: clamp(50px, 5vw, 72px); }
   .quote .btn { width: 100%; margin-top: 26px; }
+  .quote .btn + .btn { margin-top: 12px; }
   details { border-top: 1px solid var(--line); }
   details:last-child { border-bottom: 1px solid var(--line); }
   summary { display: flex; align-items: center; gap: 20px; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.3; padding: 20px 0; color: var(--fg-strong); cursor: pointer; list-style: none; }
