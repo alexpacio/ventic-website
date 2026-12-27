@@ -14,6 +14,9 @@ for (const lang of ["it", "en"]) {
     await expect(page.locator("#requisiti")).toContainText("Windows 11 24H2");
     await expect(page.locator("#requisiti")).toContainText("macOS 26");
     await expect(page.locator("#prezzi")).toContainText(lang === "it" ? "4,95 €" : "€4.95");
+    await expect(page.locator("#prezzi s")).toHaveText(lang === "it" ? "9,95 €" : "€9.95");
+    await expect(page.locator("#prezzi")).toContainText(lang === "it" ? "Fino al 1° maggio 2027" : "Until 1 May 2027");
+    await expect(page.locator(".deal a")).toHaveAttribute("href", "#prezzi");
     const licman = "https://licman-saas.netter.io/";
     await expect(page.locator("#prezzi a").first()).toHaveAttribute("href", licman + "showcase?product=ventirender");
     await expect(page.locator("#prezzi a").last()).toHaveAttribute("href", licman + "app?view=products");

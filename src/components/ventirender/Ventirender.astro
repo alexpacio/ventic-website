@@ -18,6 +18,8 @@ const t = pick(lang);
 const c = ventirender(lang);
 const video = `/video/ventirender-promo-${lang}.mp4`;
 const watch = t("Guarda il video", "Watch video");
+const price = t("4,95 €", "€4.95");
+const full = t("9,95 €", "€9.95");
 const benefits = [
   [t("Parti da ciò che hai", "Start with what you have"), t("Schizzi, foto o viste CAD", "Sketches, photos or CAD views")],
   [t("Materiali e luci", "Materials and lighting"), t("Controllo punto per punto", "Point-by-point control")],
@@ -39,6 +41,7 @@ const benefits = [
             <a class="btn btn--a" href="#download">{t("Prova gratis 30 giorni", "Try it free for 30 days")} <span class="arr" aria-hidden="true">↓</span></a>
             <a class="btn btn--ghost play" href={video} aria-haspopup="dialog">{watch} <span class="arr" aria-hidden="true">→</span></a>
           </div>
+          <p class="deal"><a href="#prezzi"><span class="badge">−50%</span> <span class="sr-only">{t("Prezzo pieno", "Full price")}</span> <s>{full}</s> <strong>{price}</strong> {t("al mese fino al 1° maggio 2027", "per month until 1 May 2027")}</a></p>
           <div class="links">
             <a class="arrowlink" href="#tour">{t("Come funziona", "How it works")} <span aria-hidden="true">↓</span></a>
             <a class="arrowlink" href="#funzioni">{t("Funzioni", "Features")} <span aria-hidden="true">↓</span></a>
@@ -167,9 +170,12 @@ const benefits = [
           <p class="example">{t("Nell’esempio dell’app, 4 bozze, 3 modifiche e un render finale in 4K costano circa 0,45 $. Il costo varia in base al modello e alla risoluzione.", "In the app example, 4 drafts, 3 edits and one final 4K render cost about $0.45. Costs vary by model and resolution.")}</p>
         </div>
         <div class="panel panel--warm quote">
-          <span class="plate">{t("Licenza Ventirender · Prezzo di lancio", "Ventirender licence · Launch price")}</span>
-          <p class="rate"><strong class="price">{t("4,95 €", "€4.95")}</strong> {t("al mese", "per month")}</p>
-          <p class="body">{t("Fino al 1° maggio 2027, poi 9,95 € al mese.", "Until 1 May 2027, then €9.95 per month.")}</p>
+          <div class="offer">
+            <span class="plate">{t("Licenza Ventirender", "Ventirender licence")}</span>
+            <span class="badge">{t("Sconto di lancio −50%", "Launch offer −50%")}</span>
+          </div>
+          <p class="rate"><span class="sr-only">{t("Prezzo pieno", "Full price")}</span> <s>{full}</s> <strong class="price">{price}</strong> {t("al mese", "per month")}</p>
+          <p class="until">{t("Fino al 1° maggio 2027, poi 9,95 € al mese.", "Until 1 May 2027, then €9.95 per month.")}</p>
           <p class="body">{t("Per computer, IVA esclusa.", "Per computer, VAT excluded.")}</p>
           <a class="btn btn--a" href={buyUrl}>{t("Acquista su Licman", "Buy on Licman")} <span class="arr" aria-hidden="true">↗</span></a>
           <a class="btn btn--ghost" href={demoUrl}>{t("Demo gratuita di 30 giorni", "Free 30-day demo")} <span class="arr" aria-hidden="true">↗</span></a>
@@ -256,6 +262,15 @@ const benefits = [
   .quote { padding: clamp(22px, 3vw, 44px); }
   .rate { margin: 24px 0 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
   .price { font-size: clamp(50px, 5vw, 72px); }
+  .rate s { font-size: clamp(26px, 2.4vw, 34px); }
+  s { color: #fa4d56; text-decoration: line-through 2px; }
+  .offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+  .badge { background: var(--amber); color: #161616; font-size: 14px; font-weight: 600; line-height: 1; padding: 7px 10px; white-space: nowrap; }
+  .until { margin: 0; color: var(--fg-strong); font-weight: 500; }
+  .deal { margin: 22px 0 0; }
+  .deal a { color: var(--fg-strong); display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .deal a:hover { color: var(--accent); }
+  .deal strong { font-weight: 600; font-size: 20px; }
   .quote .btn { width: 100%; margin-top: 26px; }
   .quote .btn + .btn { margin-top: 12px; }
   details { border-top: 1px solid var(--line); }
