@@ -3,7 +3,7 @@ import { LICMAN_URL, pick } from "./onprem";
 import sizes from "./ventirenderDownloads.json";
 
 // Mirror of the monthly Ventirender plan in Licman's catalog/products.json.
-export const version = "0.1.3";
+export const version = "0.1.4";
 export const buyUrl = LICMAN_URL + "showcase?product=ventirender";
 export const demoUrl = LICMAN_URL + "app?view=products";
 const root = `https://ventic-public-release-artifacts.s3.fra.databucket.eu/ventirender/${version}/`;
