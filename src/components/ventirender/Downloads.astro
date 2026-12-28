@@ -1,7 +1,7 @@
 ---
 import type { Lang } from "../../i18n/content";
 import { pick } from "../../i18n/onprem";
-import { buyUrl, checksums, demoUrl, ventirenderPackages, version } from "../../i18n/ventirenderOffer";
+import { buyUrl, checksums, ventirenderPackages, version } from "../../i18n/ventirenderOffer";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = pick(lang);
@@ -13,13 +13,14 @@ const t = pick(lang);
         <span class="plate">Ventirender · {version}</span>
         <h2 class="h2" id="download-title">{t("Scarica Ventirender", "Download Ventirender")}</h2>
       </div>
-      <p class="shead-lead">{t("Per usarlo serve una chiave di licenza di Licman: la demo gratuita dura 30 giorni su un computer, dal momento in cui la attivi.", "You need a Licman licence key to use it: the free demo lasts 30 days on one computer, from the moment you activate it.")}</p>
+      <p class="shead-lead">{t("Prova gratis Ventirender per 30 giorni su un computer. Per iniziare basta un’email, anche se non hai un’azienda.", "Try Ventirender free for 30 days on one computer. Individuals and companies can get started with just an email address.")}</p>
     </div>
     <ol>
-      <li><strong>{t("Ottieni la chiave", "Get your key")}</strong><p class="body">{t("Registrati su Licman, poi", "Register on Licman, then")} <a href={demoUrl}>{t("prepara la demo", "prepare the demo")}</a> {t("oppure", "or")} <a href={buyUrl}>{t("acquista la licenza", "buy a licence")}</a>.</p></li>
-      <li><strong>{t("Installa l’app", "Install the app")}</strong><p class="body">{t("Scarica il pacchetto per il tuo computer qui sotto.", "Download the package for your computer below.")}</p></li>
-      <li><strong>{t("Attiva il computer", "Activate your computer")}</strong><p class="body">{t("Incolla la chiave nella prima schermata. La licenza si verifica online a ogni avvio.", "Paste the key in the first screen. The licence is checked online at every start.")}</p></li>
+      <li><strong>{t("Installa l’app", "Install the app")}</strong><p class="body">{t("Scarica il pacchetto per il tuo computer e apri Ventirender.", "Download the package for your computer and open Ventirender.")}</p></li>
+      <li><strong>{t("Avvia demo gratuita", "Start free demo")}</strong><p class="body">{t("Scegli questa opzione nella prima schermata. Inserisci l’email nel browser o accedi a Licman se hai già un account.", "Choose this option on the first screen. Enter your email in the browser or sign in to your existing Licman account.")}</p></li>
+      <li><strong>{t("Conferma la richiesta", "Confirm the request")}</strong><p class="body">{t("Puoi aprire il link anche dal telefono. Controlla il riferimento e conferma. L’app si attiva automaticamente.", "You can open the link on your phone. Check the reference and confirm. The app activates automatically.")}</p></li>
     </ol>
+    <p class="body licence-options">{t("Hai già una chiave? Scegli «Inserisci una chiave di licenza» al primo avvio.", "Already have a key? Choose “Enter a license key” on first launch.")} <a href={buyUrl}>{t("Acquista su Licman", "Buy on Licman")}</a></p>
     <div class="packages">
       {ventirenderPackages(lang).map((item) => (
         <article class="panel">
@@ -41,6 +42,8 @@ const t = pick(lang);
   li strong::before { content: counter(step) ". "; color: var(--accent); }
   li p { margin: 8px 0 0; }
   li a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+  .licence-options { margin: 0 0 28px; }
+  .licence-options a { text-decoration: underline; }
   .packages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-bottom: 24px; }
   article { display: flex; flex-direction: column; padding: clamp(22px, 2.4vw, 36px); background: var(--ink); }
   article h3 { margin: 14px 0; }

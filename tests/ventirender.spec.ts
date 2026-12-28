@@ -19,7 +19,9 @@ for (const lang of ["it", "en"]) {
     await expect(page.locator(".deal a")).toHaveAttribute("href", "#prezzi");
     const licman = "https://licman-saas.netter.io/";
     await expect(page.locator("#prezzi a").first()).toHaveAttribute("href", licman + "showcase?product=ventirender");
-    await expect(page.locator("#prezzi a").last()).toHaveAttribute("href", licman + "app?view=products");
+    await expect(page.locator("#prezzi a").last()).toHaveAttribute("href", "#download");
+    await expect(page.locator("#download ol")).toContainText(lang === "it" ? "Avvia demo gratuita" : "Start free demo");
+    await expect(page.locator("#download ol")).toContainText(lang === "it" ? "automaticamente" : "automatically");
     const packages = page.locator("#download article a");
     await expect(packages).toHaveCount(3);
     for (const [index, end] of [".dmg", "-x64-setup.exe", "-arm64-setup.exe"].entries()) {
