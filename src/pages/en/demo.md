@@ -111,7 +111,7 @@ ingress/WAF, not directly to PostgreSQL, Valkey, OpenBao or telemetry services.
 | Cluster → SMTP | Public host, port, username and sender in `settings`; password in OpenBao. Verify access/invitation emails and your sender-domain configuration. |
 | Cluster → S3 | Your data bucket, region and endpoint in `settings`; access key/secret in OpenBao. Do not use the public Ventic release bucket for customer content. |
 | Controllers/services → OpenBao | Verified HTTPS/CA, Kubernetes authentication, installation ServiceAccount bindings and scoped policies. Kubernetes Secrets are delivery copies. |
-| Ventic → models | An approved endpoint or remote agent on your hardware, network/TLS and a restricted credential. If enforcing PII, prepare its target and processing policy too. |
+| Ventic → models | An approved endpoint or remote agent on your hardware, network/TLS and a restricted credential. |
 | Ventic → Licman | Outbound HTTPS to `licman-saas.netter.io:443`, pinned public key and a correct UTC clock. Customers do not need publisher Docker Hub/S3 credentials. |
 
 Store the kubeconfig at `private/staging/kubeconfig` with mode `0600`. Inspect the
@@ -296,9 +296,8 @@ Use an existing endpoint, or approve the remote agent on your hardware with a
 supported runtime. Prepare target DNS/network/TLS and sufficient GPU/RAM; the portal
 chart includes neither model weights nor GPU rental.
 
-Create a workspace, assign users/roles, choose allowed models and policies. If
-requiring PII, configure and validate its target before enforcing it: a missing
-required target blocks the request. Issue a restricted workspace API key and
+Create a workspace, assign users/roles, choose allowed models and policies.
+Issue a restricted workspace API key and
 check a response, SSE, accounting, revocation and export.
 
 The software demo does not grant wallet credit. Use a confirmed payment for flows

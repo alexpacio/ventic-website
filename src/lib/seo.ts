@@ -21,8 +21,8 @@ export function serviceJsonLd(lang: "it" | "en") {
       availableLanguage: ["it", "en"],
     },
     description: isIt
-      ? "Piattaforma AI multi-tenant per Kubernetes: gateway compatibile OpenAI e Anthropic, credito prepagato, quote, filtro PII reversibile e runtime locali collegati con un agente remoto."
-      : "Multi-tenant AI platform for Kubernetes: OpenAI- and Anthropic-compatible gateway, prepaid credit, quotas, reversible PII filtering and local runtimes connected through a remote agent.",
+      ? "Piattaforma AI multi-tenant per Kubernetes: gateway compatibile OpenAI e Anthropic, credito prepagato, quote e runtime locali collegati con un agente remoto."
+      : "Multi-tenant AI platform for Kubernetes: OpenAI- and Anthropic-compatible gateway, prepaid credit, quotas and local runtimes connected through a remote agent.",
     offers: [
       {
         "@type": "Offer",
@@ -130,8 +130,8 @@ export function adminPanelJsonLd(lang: "it" | "en") {
       publisher: { "@id": ORG_ID },
       offers: { "@type": "Offer", price: "0", priceCurrency: "EUR", availability: "https://schema.org/InStock" },
       featureList: isIt
-        ? "Team e gruppi, credito e allocazioni, catalogo modelli e Switchyard, agenti remoti, runtime certificati, chiavi API"
-        : "Teams and groups, credit and allocations, model catalogue and Switchyard, remote agents, certified runtimes, API keys",
+        ? "Team e gruppi, credito e allocazioni, catalogo modelli, agenti remoti, runtime certificati, chiavi API"
+        : "Teams and groups, credit and allocations, model catalogue, remote agents, certified runtimes, API keys",
       screenshot: [
         `${SITE}/admin/team.webp`,
         `${SITE}/admin/credit.webp`,

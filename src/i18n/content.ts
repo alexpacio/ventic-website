@@ -14,7 +14,7 @@ const it = {
   seo: {
     home: {
       title: "Ventic — piattaforma AI multi-tenant sul tuo Kubernetes",
-      desc: "Gateway compatibile OpenAI e Anthropic con credito prepagato, quote per gruppo, filtro PII reversibile e runtime locali collegati in uscita. Si installa sul tuo cluster Kubernetes, con licenza Licman.",
+      desc: "Gateway compatibile OpenAI e Anthropic con credito prepagato, quote per gruppo e runtime locali collegati in uscita. Si installa sul tuo cluster Kubernetes, con licenza Licman.",
     },
     pricing: {
       title: "Prezzi e confronto — Ventic",
@@ -22,7 +22,7 @@ const it = {
     },
     adminPanel: {
       title: "Console Ventic — persone, quote, modelli, agenti remoti, audit",
-      desc: "Il portale Ventic: team e gruppi, credito e allocazioni, catalogo modelli e Switchyard, agenti remoti con approvazione, runtime certificati, chiavi API e laboratorio.",
+      desc: "Il portale Ventic: team e gruppi, credito e allocazioni, catalogo modelli, agenti remoti con approvazione, runtime certificati, chiavi API e laboratorio.",
     },
     privacy: {
       title: "Privacy policy — Ventic",
@@ -42,7 +42,7 @@ const it = {
   hero: {
     plate: "Aziende e provider · Gateway AI governato",
     title: ["Ti presento", "Ventic."],
-    lead: "Una piattaforma AI multi-tenant che installi sul tuo Kubernetes: un endpoint compatibile OpenAI e Anthropic, credito prepagato con quote per gruppo, filtro PII reversibile e modelli cloud o locali sotto le stesse regole.",
+    lead: "Una piattaforma AI multi-tenant che installi sul tuo Kubernetes: un endpoint compatibile OpenAI e Anthropic, credito prepagato con quote per gruppo e modelli cloud o locali sotto le stesse regole.",
     startTitle: "Inizia con Ventic.",
     cta1: "Richiedi l'accesso",
     cta2: "Vedi come funziona",
@@ -57,7 +57,7 @@ const it = {
       },
       {
         title: "Dati personali verso provider che non controlli?",
-        body: "Vuoi usare modelli cloud dove servono e modelli locali dove i dati non devono uscire. Con Ventic scegli per modello e per policy dove va ogni richiesta: i dati personali possono essere sostituiti da segnaposto prima dell'invio e ripristinati nella risposta, e i runtime sul tuo hardware si collegano in uscita, senza porte aperte.",
+        body: "Scegli per modello quali richieste inviare a un provider cloud e quali gestire sulla tua infrastruttura. I runtime locali si collegano in uscita, senza porte aperte.",
       },
     ],
   },
@@ -65,7 +65,6 @@ const it = {
     { icon: "provisioning", title: "Cloud o hardware tuo", body: "DeepSeek e OpenRouter per ampiezza di catalogo; runtime locali collegati con un agente remoto che l'amministratore approva." },
     { icon: "sliders", title: "Credito e quote", body: "Wallet prepagato: riserva prima della richiesta, liquidazione sul consumo misurato, quote per gruppo, persona e chiave API." },
     { icon: "activity", title: "Osservabilità e audit", body: "Metriche, log e tracce OpenTelemetry filtrati per azienda e un registro attività append-only." },
-    { icon: "shield", title: "PII reversibile", body: "Rilevamento locale nel testo, mappe cifrate, ripristino nello stream. Opzionale e disattivato di default." },
   ],
   heroShots: {
     label: "Console",
@@ -93,7 +92,7 @@ const it = {
     byoh: {
       tag: "On Premise — il prodotto",
       title: "Installa Ventic sul tuo Kubernetes",
-      desc: "Kubernetes 1.36 o 1.37, Helm e una release firmata: portale, gateway, billing, PII, chat Open WebUI e telemetria. I modelli arrivano da provider cloud o da runtime collegati con l'agente remoto.",
+      desc: "Kubernetes 1.36 o 1.37, Helm e una release firmata: portale, gateway, billing, chat Open WebUI e telemetria. I modelli arrivano da provider cloud o da runtime collegati con l'agente remoto.",
       ticks: [
         "Release firmata, verificata con la chiave pubblica del proprietario",
         "Quattro namespace per installazione; le aziende clienti sono tenant applicativi",
@@ -155,9 +154,8 @@ const it = {
         where: "Namespace app e ops",
         items: [
           { name: "Control", body: "Identità, tenant, catalogo, policy, chiavi API, agenti remoti e job di runtime dal catalogo fisso.", opt: false },
-          { name: "Gateway e Switchyard", body: "Protocolli nativi, routing e scelta del modello più adatto fra i candidati autorizzati, ordinati per costo Decimal.", opt: false },
+          { name: "Gateway", body: "Verifica le autorizzazioni e inoltra la richiesta al modello selezionato.", opt: false },
           { name: "Billing", body: "Wallet, riserve, ledger bilanciato, ricariche con Stripe o bonifico, fatture e commissioni reseller.", opt: false },
-          { name: "PII", body: "Rilevamento locale dei dati personali nel testo, segnaposto reversibili e mappe cifrate.", opt: true },
         ],
       },
       {
@@ -193,7 +191,7 @@ const it = {
     ],
     links: [
       "Portale e API sullo stesso gateway",
-      "Policy, credito e PII prima del modello",
+      "Policy e credito prima del modello",
       "Agente in uscita — nessuna porta aperta",
       "Licenza verificata, contabilità sempre disponibile",
     ],
@@ -220,9 +218,9 @@ const it = {
       },
       {
         id: "models", tab: "Modelli", src: "/admin/models.webp", w: 1440, h: 780,
-        title: "Catalogo e Switchyard",
-        body: "Il catalogo mostra solo ciò che sei autorizzato a usare: modelli di piattaforma, alias e chiavi proprie. Switchyard sceglie fra i candidati autorizzati per idoneità, effort e costo; il casting PII è attivo quando la policy lo richiede.",
-        alt: "Catalogo modelli: filtri per tipo e origine, elenco con switchyard e modelli demo, dettaglio con protocolli chat, messages e responses.",
+        title: "Catalogo",
+        body: "Il catalogo mostra solo ciò che sei autorizzato a usare: modelli di piattaforma, alias e chiavi proprie.",
+        alt: "Catalogo modelli: filtri per tipo e origine, elenco con modelli demo, dettaglio con protocolli chat, messages e responses.",
       },
       {
         id: "agents", tab: "Agenti remoti", src: "/admin/agents.webp", w: 1440, h: 680,
@@ -280,8 +278,6 @@ const it = {
       { title: "Credito prepagato", body: "Wallet per azienda: riserva prima di ogni richiesta, liquidazione sul consumo misurato. Il credito arriva solo a pagamento confermato." },
       { title: "Quote per gruppo", body: "Plafond per persone e gruppi, ripartizioni ricorrenti, commissioni reseller calcolate sul consumo liquidato." },
       { title: "Chiavi API governate", body: "Modelli consentiti, massimo per richiesta, budget, scadenza e revoca. Le policy correnti valgono anche per client con un catalogo vecchio." },
-      { title: "PII reversibile", body: "Segnaposto prima del modello, originali ripristinati nello stream. Opzionale, solo testo: immagini e audio richiedono policy specifiche." },
-      { title: "Switchyard", body: "Sceglie fra i modelli autorizzati per idoneità, effort e costo Decimal esatto. Le chiamate di selezione sono contabilizzate." },
       { title: "Agenti remoti", body: "Runtime sul tuo hardware via WSS in uscita, con approvazione e consenso esplicito prima di condividere con altre aziende." },
       { title: "Inferenza gestita", body: "Compute pool e deployment con OpenTofu, routing leastBusy, weighted o failover e autoscaling con limiti approvati." },
       { title: "Multi-tenant e reseller", body: "Aziende clienti come tenant applicativi, deleghe reseller e accordi di commissione, senza un cluster per cliente." },
@@ -346,7 +342,7 @@ const it = {
           { mark: "yes", text: "Quote per gruppo, limiti per chiave, riserva prima di ogni richiesta" } ] },
         { label: "Dove passa il dato", cells: [
           { mark: "no", text: "Sui server del provider" }, { mark: "no", text: "Sui server del provider" },
-          { mark: "yes", text: "Lo decidi per modello: cloud o runtime locale, PII opzionale" } ] },
+          { mark: "yes", text: "Lo decidi per modello: cloud o runtime locale" } ] },
         { label: "Scelta dei modelli", cells: [
           { mark: "no", text: "Quelli del provider" }, { mark: "dash", text: "Catalogo del provider" },
           { mark: "yes", text: "DeepSeek, OpenRouter e runtime tuoi, con alias stabili" } ] },
@@ -438,8 +434,7 @@ const it = {
         points: [
           { title: "Catalogo e mapping", body: "Nomi pubblici separati dal target upstream; ogni funzione dipende da ciò che il target supporta." },
           { title: "Provider upstream e chiavi proprie", body: "Credenziali personali cifrate, condivisione esplicita e commissioni di servizio governate." },
-          { title: "Policy effettive", body: "Modelli consentiti, modello predefinito, PII richiesto e massimo per richiesta, per ambito." },
-          { title: "Switchyard", body: "Selezione fra i candidati autorizzati per idoneità, effort e costo." },
+          { title: "Policy effettive", body: "Modelli consentiti, modello predefinito e massimo per richiesta, per ambito." },
           { title: "Inferenza gestita", body: "Compute pool, deployment, routing e autoscaling con piani e limiti approvati." },
           { title: "Listino e commissioni", body: "Prezzi pubblici separati da tariffe e cambi verificati; commissioni reseller dal consumo liquidato." },
         ],
@@ -699,7 +694,7 @@ const en: typeof it = {
   seo: {
     home: {
       title: "Ventic — multi-tenant AI platform on your Kubernetes",
-      desc: "OpenAI- and Anthropic-compatible gateway with prepaid credit, group quotas, reversible PII filtering and local runtimes that connect outbound. Installs on your Kubernetes cluster, licensed through Licman.",
+      desc: "OpenAI- and Anthropic-compatible gateway with prepaid credit, group quotas and local runtimes that connect outbound. Installs on your Kubernetes cluster, licensed through Licman.",
     },
     pricing: {
       title: "Pricing and comparison — Ventic",
@@ -707,7 +702,7 @@ const en: typeof it = {
     },
     adminPanel: {
       title: "Ventic console — people, quotas, models, remote agents, audit",
-      desc: "The Ventic portal: teams and groups, credit and allocations, model catalogue and Switchyard, remote agents with approval, certified runtimes, API keys and the API lab.",
+      desc: "The Ventic portal: teams and groups, credit and allocations, model catalogue, remote agents with approval, certified runtimes, API keys and the API lab.",
     },
     privacy: {
       title: "Privacy policy — Ventic",
@@ -727,7 +722,7 @@ const en: typeof it = {
   hero: {
     plate: "Companies and providers · Governed AI gateway",
     title: ["Meet", "Ventic."],
-    lead: "A multi-tenant AI platform you install on your own Kubernetes: one OpenAI- and Anthropic-compatible endpoint, prepaid credit with group quotas, reversible PII filtering, and cloud or local models under the same rules.",
+    lead: "A multi-tenant AI platform you install on your own Kubernetes: one OpenAI- and Anthropic-compatible endpoint, prepaid credit with group quotas, and cloud or local models under the same rules.",
     startTitle: "Get started with Ventic.",
     cta1: "Request access",
     cta2: "See how it works",
@@ -742,7 +737,7 @@ const en: typeof it = {
       },
       {
         title: "Personal data heading to providers you don't control?",
-        body: "You want cloud models where they help and local models where data must not leave. With Ventic you choose per model and per policy where each request goes: personal data can be replaced by placeholders before sending and restored in the reply, and runtimes on your hardware connect outbound, with no open ports.",
+        body: "Choose which models run in the cloud and which run on your infrastructure. Local runtimes connect outbound, with no open ports.",
       },
     ],
   },
@@ -750,7 +745,6 @@ const en: typeof it = {
     { icon: "provisioning", title: "Cloud or your own hardware", body: "DeepSeek and OpenRouter for catalogue breadth; local runtimes connected through a remote agent your administrator approves." },
     { icon: "sliders", title: "Credit and quotas", body: "Prepaid wallet: reserve before the request, settle on measured usage, quotas per group, person and API key." },
     { icon: "activity", title: "Observability and audit", body: "OpenTelemetry metrics, logs and traces filtered by company, plus an append-only activity log." },
-    { icon: "shield", title: "Reversible PII", body: "Local detection in text, encrypted maps, restoration in the stream. Optional and off by default." },
   ],
   heroShots: {
     label: "Console",
@@ -778,7 +772,7 @@ const en: typeof it = {
     byoh: {
       tag: "On Premise — the product",
       title: "Install Ventic on your Kubernetes",
-      desc: "Kubernetes 1.36 or 1.37, Helm and a signed release: portal, gateway, billing, PII, Open WebUI chat and telemetry. Models come from cloud providers or from runtimes connected through the remote agent.",
+      desc: "Kubernetes 1.36 or 1.37, Helm and a signed release: portal, gateway, billing, Open WebUI chat and telemetry. Models come from cloud providers or from runtimes connected through the remote agent.",
       ticks: [
         "Signed release, verified with the owner's public key",
         "Four namespaces per installation; customer companies are application tenants",
@@ -840,9 +834,8 @@ const en: typeof it = {
         where: "App and ops namespaces",
         items: [
           { name: "Control", body: "Identity, tenants, catalogue, policies, API keys, remote agents and runtime jobs from a fixed catalogue.", opt: false },
-          { name: "Gateway and Switchyard", body: "Native protocols, routing and choice of the most suitable model among authorised candidates, ranked by exact Decimal cost.", opt: false },
+          { name: "Gateway", body: "Checks permissions and forwards the request to the selected model.", opt: false },
           { name: "Billing", body: "Wallets, reservations, a balanced ledger, top-ups by Stripe or bank transfer, invoices and reseller commissions.", opt: false },
-          { name: "PII", body: "Local detection of personal data in text, reversible placeholders and encrypted maps.", opt: true },
         ],
       },
       {
@@ -878,7 +871,7 @@ const en: typeof it = {
     ],
     links: [
       "Portal and API on the same gateway",
-      "Policy, credit and PII before the model",
+      "Policy and credit before the model",
       "Outbound agent — no open port",
       "Licence verified, accounting always available",
     ],
@@ -905,9 +898,9 @@ const en: typeof it = {
       },
       {
         id: "models", tab: "Models", src: "/admin/models.webp", w: 1440, h: 780,
-        title: "Catalogue and Switchyard",
-        body: "The catalogue shows only what you are authorised to use: platform models, aliases and your own keys. Switchyard picks among authorised candidates by suitability, effort and cost; PII casting is active when policy requires it.",
-        alt: "Model catalogue: filters by type and origin, a list with switchyard and demo models, and a detail pane with chat, messages and responses protocols.",
+        title: "Catalogue",
+        body: "The catalogue shows only what you are authorised to use: platform models, aliases and your own keys.",
+        alt: "Model catalogue: filters by type and origin, a list with demo models, and a detail pane with chat, messages and responses protocols.",
       },
       {
         id: "agents", tab: "Remote agents", src: "/admin/agents.webp", w: 1440, h: 680,
@@ -965,8 +958,6 @@ const en: typeof it = {
       { title: "Prepaid credit", body: "A wallet per company: reserve before every request, settle on measured usage. Credit arrives only once payment is confirmed." },
       { title: "Group quotas", body: "Allowances for people and groups, recurring allocations, reseller commissions calculated on settled usage." },
       { title: "Governed API keys", body: "Allowed models, per-request maximum, budget, expiry and revocation. Current policies also apply to clients holding an old catalogue." },
-      { title: "Reversible PII", body: "Placeholders before the model, originals restored in the stream. Optional, text only: images and audio need specific policies." },
-      { title: "Switchyard", body: "Chooses among authorised models by suitability, effort and exact Decimal cost. Selection calls are accounted for." },
       { title: "Remote agents", body: "Runtimes on your hardware over outbound WSS, with approval and explicit consent before sharing with other companies." },
       { title: "Managed inference", body: "Compute pools and deployments with OpenTofu, leastBusy, weighted or failover routing, and autoscaling within approved limits." },
       { title: "Multi-tenant and reseller", body: "Customer companies as application tenants, reseller delegation and commission agreements, without a cluster per customer." },
@@ -1031,7 +1022,7 @@ const en: typeof it = {
           { mark: "yes", text: "Group quotas, per-key limits, reservation before every request" } ] },
         { label: "Where the data goes", cells: [
           { mark: "no", text: "On the provider's servers" }, { mark: "no", text: "On the provider's servers" },
-          { mark: "yes", text: "You decide per model: cloud or local runtime, optional PII" } ] },
+          { mark: "yes", text: "You decide per model: cloud or local runtime" } ] },
         { label: "Choice of models", cells: [
           { mark: "no", text: "The provider's" }, { mark: "dash", text: "Provider catalogue" },
           { mark: "yes", text: "DeepSeek, OpenRouter and your own runtimes, with stable aliases" } ] },
@@ -1123,8 +1114,7 @@ const en: typeof it = {
         points: [
           { title: "Catalogue and mappings", body: "Public names kept apart from the upstream target; each feature depends on what the target supports." },
           { title: "Upstream providers and own keys", body: "Encrypted personal credentials, explicit sharing and governed service fees." },
-          { title: "Effective policies", body: "Allowed models, default model, PII required and per-request maximum, per scope." },
-          { title: "Switchyard", body: "Selection among authorised candidates by suitability, effort and cost." },
+          { title: "Effective policies", body: "Allowed models, default model and per-request maximum, per scope." },
           { title: "Managed inference", body: "Compute pools, deployments, routing and autoscaling with approved plans and limits." },
           { title: "Price list and commissions", body: "Public prices kept apart from verified tariffs and FX; reseller commissions from settled usage." },
         ],

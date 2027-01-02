@@ -24,8 +24,6 @@ export function hood(lang: Lang) {
     cta: t("Vedi gli schemi", "See the schemes"),
     items: [
       { tag: "GATEWAY", title: t("API con protocolli nativi", "Native protocol APIs"), body: t("Chat Completions, Responses, Messages, FIM e conteggio token, più embedding, voce, trascrizione e visione.", "Chat Completions, Responses, Messages, FIM and token counting, plus embeddings, speech, transcription and vision.") },
-      { tag: "ROUTING", title: "Switchyard", body: t("Sceglie il modello più adatto tra le rotte che sei autorizzato a usare, poi ordina per costo Decimal esatto.", "Picks the most suitable model among the routes you are authorised for, then ranks by exact Decimal cost.") },
-      { tag: "PRIVACY", title: t("Confine PII reversibile", "Reversible PII boundary"), body: t("I dati personali diventano segnaposto prima del modello e tornano originali nello stream di risposta.", "Personal data becomes placeholders before the model and returns to the original in the response stream.") },
       { tag: "BYOK", title: t("Porta il tuo provider", "Bring your own provider"), body: t("Credenziali personali cifrate, condivisione esplicita col team e commissioni di servizio governate.", "Encrypted personal credentials, explicit sharing with your team and governed service fees.") },
       { tag: "LEDGER", title: t("Riserva, invia, liquida", "Reserve, dispatch, settle"), body: t("Un blocco limitato prima di ogni chiamata, liquidazione esatta dopo. Idempotente, nessun doppio addebito.", "A bounded hold before every call, exact settlement after. Idempotent, no double charges.") },
       { tag: "MONEY", title: t("Wallet, ricariche, fatture", "Wallets, top-ups, invoices"), body: t("Wallet di gruppo, trasferimenti, piani di allocazione, commissioni reseller, pagamento carta o bonifico e fatture.", "Group wallets, transfers, allocation schedules, reseller commissions, card or bank payment and invoices.") },
@@ -79,16 +77,16 @@ export function schemes(lang: Lang): { id: string; plate: string; title: string[
   const lifecycle: Scheme = {
     id: "lifecycle", plate: t("Ciclo di una richiesta", "Request lifecycle"),
     title: t("Il successo del provider non basta a chiudere una richiesta.", "Upstream success alone does not finish a request."),
-    lead: t("Il gateway completa una richiesta solo con consumi validi, liquidazione limitata e, dove serve, ripristino dei dati personali.", "The gateway only completes a request with valid usage, bounded settlement and, where required, restoration of personal data."),
+    lead: t("Il gateway verifica la richiesta e il costo massimo prima di inoltrarla al modello.", "The gateway checks the request and its maximum cost before forwarding it to the model."),
     w: 1240, h: 380,
     nodes: [
       { x: row(0), y: 70, w: 220, h: 100, n: "01", t: t("Richiesta nativa", "Native request"), s: t("Chat Completions, Responses, Messages o FIM con chiave API", "Chat Completions, Responses, Messages or FIM with an API key") },
       { x: row(1), y: 70, w: 220, h: 100, n: "02", t: t("Chiave → Principal", "Key → Principal"), s: t("Tenant, wallet, modelli, limiti. Rate limit su Valkey", "Tenant, wallet, models, limits. Rate limits on Valkey") },
-      { x: row(2), y: 70, w: 220, h: 100, n: "03", t: t("Policy e rotta", "Policy and route"), s: t("Licenza firmata, controlli modello, Switchyard, prezzo", "Signed licence, model controls, Switchyard, price") },
-      { x: row(3), y: 70, w: 220, h: 100, n: "04", tone: "d", t: t("Sanitizza PII (opz.)", "PII sanitise (opt.)"), s: t("Segnaposto in uscita, mappa cifrata conservata", "Placeholders out, encrypted map kept") },
+      { x: row(2), y: 70, w: 220, h: 100, n: "03", t: t("Policy e rotta", "Policy and route"), s: t("Licenza firmata, controlli modello, prezzo", "Signed licence, model controls, price") },
+      { x: row(3), y: 70, w: 220, h: 100, n: "04", tone: "d", t: t("Controllo limiti", "Check limits"), s: t("Verifica dei parametri e dei limiti di output", "Check parameters and output limits") },
       { x: row(3), y: 250, w: 220, h: 100, n: "05", t: t("Riserva il massimo", "Reserve the maximum"), s: t("Blocco limitato sul wallet con impronta della richiesta", "Bounded wallet hold with a request fingerprint") },
       { x: row(2), y: 250, w: 220, h: 100, n: "06", tone: "a", t: t("Invio", "Dispatch"), s: t("Provider, GPU gestita o relay dell’agente remoto", "Provider, managed GPU or remote-agent relay") },
-      { x: row(1), y: 250, w: 220, h: 100, n: "07", t: t("Valida e ripristina", "Validate and restore"), s: t("Consumi verificati, testo ripristinato nello stream", "Usage verified, text restored in the stream") },
+      { x: row(1), y: 250, w: 220, h: 100, n: "07", t: t("Verifica consumi", "Verify usage"), s: t("Verifica dei token elaborati dal modello", "Check the tokens processed by the model") },
       { x: row(0), y: 250, w: 220, h: 100, n: "08", tone: "j", t: t("Liquida e rispondi", "Settle and reply"), s: t("Costo reale nel blocco, poi risposta o evento SSE finale", "Actual cost within the hold, then the reply or final SSE event") },
     ],
     edges: [
@@ -96,7 +94,7 @@ export function schemes(lang: Lang): { id: string; plate: string; title: string[
       { pts: [[1050, 170], [1050, 250]] },
       { pts: [[940, 300], [860, 300]], tone: "a" }, { pts: [[640, 300], [560, 300]], tone: "a" }, { pts: [[340, 300], [260, 300]], tone: "j" },
     ],
-    chips: [t("Gateway → Control → PII → Billing → provider", "Gateway → Control → PII → Billing → provider"), t("L’ordine esatto varia con operazione, media e streaming", "Exact order varies with operation, media and streaming")],
+    chips: [t("Gateway → Control → Billing → provider", "Gateway → Control → Billing → provider"), t("L’ordine esatto varia con operazione, media e streaming", "Exact order varies with operation, media and streaming")],
   };
 
   /* 2 — ledger */
@@ -123,32 +121,6 @@ export function schemes(lang: Lang): { id: string; plate: string; title: string[
       { x: 805, y: 286, text: t("riconciliazione con prove", "evidence-based reconciliation"), anchor: "middle", tone: "a" },
     ],
     chips: [t("Idempotente per ID richiesta", "Idempotent by request ID"), t("Decimal esatto", "Exact Decimal"), t("Scritture bilanciate + outbox", "Balanced entries + outbox"), t("I budget delle chiavi contano i blocchi", "Key budgets count holds")],
-  };
-
-  /* 3 — PII */
-  const px = (i: number) => 40 + i * 200;
-  const pii: Scheme = {
-    id: "pii", plate: t("Privacy", "Privacy"),
-    title: t("Il modello vede segnaposto. I tuoi utenti vedono i loro dati.", "The model sees placeholders. Your users see their own data."),
-    lead: t("La mappa reversibile è cifrata (AES-GCM), legata a tenant, utente e contesto, e non lascia mai il cluster.", "The reversible map is encrypted (AES-GCM), bound to tenant, user and context, and never leaves the cluster."),
-    w: 1240, h: 380,
-    nodes: [
-      { x: px(0), y: 70, w: 160, h: 100, t: t("Testo in ingresso", "Input text"), s: t("Limitato a tenant e utente", "Scoped to tenant and user") },
-      { x: px(1), y: 70, w: 160, h: 100, t: t("Detector", "Detector"), s: t("Modello approvato + pattern", "Approved model + patterns") },
-      { x: px(2), y: 70, w: 160, h: 100, tone: "a", t: t("Segnaposto", "Placeholders"), s: t("<NI_…> sostituisce ogni span", "<NI_…> replaces each span") },
-      { x: px(3), y: 70, w: 160, h: 100, t: t("Provider modello", "Model provider"), s: t("Non riceve mai gli originali", "Never receives the originals") },
-      { x: px(4), y: 70, w: 160, h: 100, t: t("Casting dello stream", "Stream casting"), s: t("Ripristina il testo, ID di protocollo intatti", "Restores text, protocol IDs intact") },
-      { x: px(5), y: 70, w: 160, h: 100, tone: "j", t: t("Client", "Client"), s: t("Output autorizzato con valori originali", "Authorised output with original values") },
-      { x: 240, y: 250, w: 200, h: 90, tone: "a", t: t("Mappa cifrata", "Encrypted map"), s: t("Valkey, TTL, legata al contesto", "Valkey, TTL, bound to context") },
-    ],
-    edges: [
-      { pts: [[200, 120], [240, 120]] }, { pts: [[400, 120], [440, 120]] }, { pts: [[600, 120], [640, 120]] },
-      { pts: [[800, 120], [840, 120]] }, { pts: [[1000, 120], [1040, 120]], tone: "j" },
-      { pts: [[320, 170], [320, 250]], tone: "a", dash: true },
-      { pts: [[440, 295], [920, 295], [920, 170]], tone: "a", dash: true },
-    ],
-    labels: [{ x: 680, y: 285, text: t("mappa reversibile", "reversible mapping"), anchor: "middle", tone: "a" }],
-    chips: [t("Solo testo: immagini e audio non sono anonimizzati", "Text only: images and audio are not anonymised"), t("Un controllo modello può rendere la PII obbligatoria", "A model control can make PII mandatory")],
   };
 
   /* 4 — remote agent */
@@ -199,13 +171,13 @@ export function schemes(lang: Lang): { id: string; plate: string; title: string[
       { x: 500, y: 100, w: 180, h: 66, t: t("Portale · Docs", "Portal · Docs"), s: t("Sito marketing", "Marketing site") },
       { x: 700, y: 100, w: 180, h: 66, t: "Keycloak", s: "OIDC · SSO · MFA" },
       { x: 500, y: 186, w: 180, h: 66, tone: "a", t: "Control API", s: t("Policy, relay agenti", "Policy, agent relay") },
-      { x: 700, y: 186, w: 180, h: 66, tone: "a", t: "Gateway", s: "Switchyard" },
+      { x: 700, y: 186, w: 180, h: 66, tone: "a", t: "Gateway", s: "API" },
       { x: 500, y: 272, w: 180, h: 66, t: "Billing", s: t("Ledger Decimal", "Decimal ledger") },
-      { x: 700, y: 272, w: 180, h: 66, t: t("Confine PII", "PII boundary"), s: t("Mappe reversibili", "Reversible maps") },
+      { x: 700, y: 272, w: 180, h: 66, t: t("Allegati", "Attachments"), s: t("Estrazione testo", "Text extraction") },
       { x: 500, y: 358, w: 180, h: 66, tone: "d", t: "Open WebUI", s: t("+ SearXNG (opzionali)", "+ SearXNG (optional)") },
       { x: 700, y: 358, w: 180, h: 66, t: "ntfy · exporter", s: t("Push, archivi chat", "Push, chat archives") },
       { x: 940, y: 100, w: 220, h: 66, t: "PostgreSQL", s: "CloudNativePG" },
-      { x: 940, y: 186, w: 220, h: 66, t: "Valkey", s: t("Rate limit, mappe PII", "Rate limits, PII maps") },
+      { x: 940, y: 186, w: 220, h: 66, t: "Valkey", s: t("Limiti di frequenza", "Rate limits") },
       { x: 940, y: 272, w: 220, h: 66, t: t("Object storage", "Object storage"), s: "S3" },
       { x: 940, y: 358, w: 220, h: 66, tone: "d", t: "Backup", s: "Barman WAL" },
       { x: 280, y: 520, w: 164, h: 76, t: "Reconciler", s: t("Lease, journal", "Lease, journal") },
@@ -232,7 +204,7 @@ export function schemes(lang: Lang): { id: string; plate: string; title: string[
     plate: t("Schemi", "Schemes"),
     title: [t("Come funziona,", "How it works,"), t("disegnato.", "drawn out.")],
     lead: t("Cinque schemi dal codice reale: dal flusso di una richiesta all’architettura Kubernetes della tua installazione.", "Five schemes from the real code: from a request’s path to the Kubernetes architecture of your installation."),
-    items: [lifecycle, ledger, pii, agent, arch],
+    items: [lifecycle, ledger, agent, arch],
   };
 }
 

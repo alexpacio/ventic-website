@@ -27,7 +27,7 @@
   <text x="48" y="400" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="30" font-weight="500" fill="#F2F0EB">La tua piattaforma AI.</text>
   <text x="48" y="438" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="30" font-weight="500" fill="#F2F0EB">Sul tuo Kubernetes.</text>
 
-  <text x="48" y="482" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16.5" font-weight="400" fill="rgba(242,240,235,0.68)">Credito prepagato · Quote per gruppo · PII reversibile · Cloud e runtime locali · Licenza mensile</text>
+  <text x="48" y="482" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16.5" font-weight="400" fill="rgba(242,240,235,0.68)">Credito prepagato · Quote per gruppo · Cloud e runtime locali · Licenza mensile</text>
 
   <!-- bottom trust row -->
   <g transform="translate(48, 544)">

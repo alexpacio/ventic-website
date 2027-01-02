@@ -101,9 +101,9 @@ for (const { lang, home, pre, demo, pages, h2 } of langs) {
 
   test(`sub-pages show the new sections (${lang})`, async ({ page }) => {
     await page.goto(`${how}?nolocale=1`);
-    await expect(page.locator('#sotto-il-cofano .cell')).toHaveCount(12);
-    await expect(page.locator('#schemi figure.scheme')).toHaveCount(5);
-    await expect(page.locator('#schemi figure.scheme svg[role="img"]')).toHaveCount(5);
+    await expect(page.locator('#sotto-il-cofano .cell')).toHaveCount(10);
+    await expect(page.locator('#schemi figure.scheme')).toHaveCount(4);
+    await expect(page.locator('#schemi figure.scheme svg[role="img"]')).toHaveCount(4);
     await page.goto(`${onprem}?nolocale=1`);
     await expect(page.locator('#on-premise .step')).toHaveCount(8);
     await expect(page.locator('#on-premise a[href="https://github.com/nettersrl/ventic-provider-template"]').first()).toBeVisible();

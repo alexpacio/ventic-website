@@ -7,7 +7,7 @@ const h = howto(lang);
 const c = h.life;
 const s0 = c.stages[0];
 const data = JSON.stringify(c.stages.map((s) => ({ svc: s.svc, title: s.title, body: s.body, points: s.points, payloadLabel: s.payloadLabel, payload: s.payload })));
-const labels = JSON.stringify({ play: c.play, pause: c.pause, wallet: c.wallet, piiOn: c.piiOn, piiReq: c.piiReq });
+const labels = JSON.stringify({ play: c.play, pause: c.pause, wallet: c.wallet });
 ---
 <nav class="toc" aria-label={lang === "it" ? "In questa pagina" : "On this page"}>
   <div class="wrap toc-in">
@@ -61,7 +61,7 @@ const labels = JSON.stringify({ play: c.play, pause: c.pause, wallet: c.wallet, 
         </div>
         <div class="principal" data-principal hidden>
           {c.principal.map(([k, v], i) => (
-            <div><span class="mono pk">{k}</span><span class="mono pv" data-pii={i === 2 ? "" : undefined}>{v || c.piiReq}</span></div>
+            <div><span class="mono pk">{k}</span><span class="mono pv">{v}</span></div>
           ))}
         </div>
         <div class="wallet">
@@ -77,7 +77,7 @@ const labels = JSON.stringify({ play: c.play, pause: c.pause, wallet: c.wallet, 
 <script>
   document.querySelectorAll<HTMLElement>("[data-life]").forEach((root) => {
     const S = JSON.parse(root.dataset.stages || "[]") as { svc: string; title: string; body: string; points: string[]; payloadLabel: string; payload: string }[];
-    const L = JSON.parse(root.dataset.labels || "{}") as { play: string; pause: string; wallet: string[]; piiOn: string; piiReq: string };
+    const L = JSON.parse(root.dataset.labels || "{}") as { play: string; pause: string; wallet: string[] };
     const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let step = 0, paused = reduce, visible = false;
@@ -98,7 +98,6 @@ const labels = JSON.stringify({ play: c.play, pause: c.pause, wallet: c.wallet, 
       if (pts) pts.replaceChildren(...s.points.map((p) => { const li = document.createElement("li"); li.textContent = p; return li; }));
       const ex = root.querySelector(".explain"); if (ex) { ex.classList.remove("swap"); void (ex as HTMLElement).offsetWidth; ex.classList.add("swap"); }
       const pr = $("[data-principal]"); if (pr) pr.hidden = step < 1;
-      const pii = $("[data-pii]"); if (pii) { const on = step >= 3 && step <= 5; pii.textContent = on ? L.piiOn : L.piiReq; pii.classList.toggle("on", on); }
       const reserved = step === 4 || step === 5, settled = step === 6;
       set("[data-wallet]", reserved ? L.wallet[1] : settled ? L.wallet[2] : L.wallet[0]);
       const r = $("[data-reserved]"); if (r) r.style.width = (reserved ? 40 : 0) + "%";

@@ -1,7 +1,7 @@
 {
   "name": "Ventic — piattaforma AI multi-tenant on premise",
   "short_name": "Ventic",
-  "description": "Piattaforma AI multi-tenant per Kubernetes: gateway compatibile OpenAI e Anthropic, credito prepagato, quote, filtro PII reversibile e runtime locali.",
+  "description": "Piattaforma AI multi-tenant per Kubernetes: gateway compatibile OpenAI e Anthropic, credito prepagato, quote e runtime locali.",
   "lang": "it",
   "dir": "ltr",
   "start_url": "/",

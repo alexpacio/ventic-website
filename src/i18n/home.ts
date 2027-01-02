@@ -54,7 +54,7 @@ export function home(lang: Lang) {
       ],
       scenarios: [
         { key: "Vibe coding", rule: [["match", t("team: dev · task: coding", "team: dev · task: coding")], ["split", t("neocloud 55 · locale 35 · cloud 10", "neocloud 55 · on-prem 35 · cloud 10")], ["fallback", t("locale → neocloud", "on-prem → neocloud")]], pct: [10, 55, 35], active: ["frontier", "kimi", "qwen"] },
-        { key: t("Dati personali", "Personal data"), rule: [["match", t("pii: rilevata", "pii: detected")], [t("residenza", "residency"), t("solo UE", "EU only")], ["split", t("locale 70 · neocloud UE 30", "on-prem 70 · EU neocloud 30")]], pct: [0, 30, 70], active: [null, "ds-nc", "ds-loc"] },
+        { key: t("Team europeo", "European team"), rule: [["match", "team: eu"], [t("residenza", "residency"), t("solo UE", "EU only")], ["split", t("locale 70 · neocloud UE 30", "on-prem 70 · EU neocloud 30")]], pct: [0, 30, 70], active: [null, "ds-nc", "ds-loc"] },
         { key: t("Ragionamento", "Reasoning"), rule: [["match", "effort: high"], ["split", "cloud 70 · neocloud 30"], ["budget", t("max €0,50 / richiesta", "max €0.50 / request")]], pct: [70, 30, 0], active: ["frontier", "kimi", null] },
         { key: t("Picco di carico", "Load peak"), rule: [["match", t("coda locale > 80%", "on-prem queue > 80%")], ["scaling", t("neocloud 1 → 4 nodi", "neocloud 1 → 4 nodes")], ["split", t("locale 40 · neocloud 35 · cloud 25", "on-prem 40 · neocloud 35 · cloud 25")]], pct: [25, 35, 40], active: ["mini", "ds-nc", "qwen"] },
       ] as { key: string; rule: [string, string][]; pct: [number, number, number]; active: (string | null)[] }[],
@@ -74,7 +74,7 @@ export function home(lang: Lang) {
       items: [
         { title: t("Dichiari l'intento", "Declare intent"), body: t("Pool di GPU, deployment, routing e autoscaling sono risorse dichiarative. Le scrivi in YAML o le crei dal pannello.", "GPU pools, deployments, routing and autoscaling are declarative resources. Write them in YAML or create them in the console."), code: "kind: InferenceDeployment\nspec:\n  runtime: vllm\n  model: qwen3.8-flash-next\n  computePoolRef: gpu-pool" },
         { title: t("Ventic riconcilia", "Ventic reconciles"), body: t("Valida, ordina le dipendenze e porta ogni risorsa allo stato desiderato: provisioning, agent, pubblicazione del modello, scaling.", "Validates, orders dependencies and brings each resource to the desired state: provisioning, agent, model publication, scaling."), code: "$ venticli apply -f team.yaml\n✓ ComputePool          Ready\n✓ InferenceDeployment  Ready" },
-        { title: t("Usi l'endpoint", "Use the endpoint"), body: t("Team e agenti puntano i client OpenAI o Anthropic che già usano. Ogni richiesta passa per identità, policy, PII e budget.", "Teams and agents point the OpenAI or Anthropic clients they already use. Every request goes through identity, policy, PII and budget."), code: 'base_url = "https://llm.your-company/v1"\nmodel    = "qwen3.8-flash-next"' },
+        { title: t("Usi l'endpoint", "Use the endpoint"), body: t("Team e agenti puntano i client OpenAI o Anthropic che già usano. Ogni richiesta passa per identità, policy e budget.", "Teams and agents point the OpenAI or Anthropic clients they already use. Every request goes through identity, policy and budget."), code: 'base_url = "https://llm.your-company/v1"\nmodel    = "qwen3.8-flash-next"' },
       ],
     },
 
@@ -94,7 +94,6 @@ export function home(lang: Lang) {
         services: [
           ["Control", t("identità, policy, route", "identity, policy, routes")],
           ["Billing", t("wallet, riserve, saldo", "wallets, holds, settlement")],
-          ["PII", t("mascheramento reversibile", "reversible masking")],
           ["Reconciler", t("stato desiderato", "desired state")],
         ] as [string, string][],
       },
@@ -115,8 +114,6 @@ export function home(lang: Lang) {
       title: [t("L'esperienza di un provider.", "The experience of a provider."), t("Il controllo di un proprietario.", "The control of an owner.")] as [string, string],
       items: [
         { icon: "provisioning", tone: "", title: t("GPU tue o a noleggio", "Your GPUs or rented ones"), body: t("Compute pool su hardware tuo, in neocloud o in cloud, con autoscaling dichiarativo.", "Compute pools on your hardware, in a neocloud or in the cloud, with declarative autoscaling.") },
-        { icon: "sliders", tone: "", title: t("Routing Switchyard", "Switchyard routing"), body: t("Sceglie fra le route autorizzate la più idonea, ordinata per costo. Il frontier solo quando serve.", "Picks the most suitable authorised route, ranked by cost. Frontier only when needed.") },
-        { icon: "shield", tone: "amber", title: t("PII reversibile", "Reversible PII"), body: t("Dati personali sostituiti da segnaposto prima del modello e ripristinati nella risposta.", "Personal data replaced with placeholders before the model and restored in the response.") },
         { icon: "lock", tone: "amber", title: t("Budget garantito", "Guaranteed budget"), body: t("Ogni richiesta riserva il costo massimo sul wallet prima di partire. Mai sforamenti.", "Every request reserves its maximum cost on the wallet before it runs. Never overspend.") },
         { icon: "users", tone: "", title: t("SSO e RBAC", "SSO and RBAC"), body: t("Accesso OIDC, team, ruoli e chiavi API con limiti di modello, rate e spesa.", "OIDC sign-in, teams, roles and API keys with model, rate and spend limits.") },
         { icon: "globe", tone: "", title: t("Multi-tenant e reseller", "Multi-tenant and resellers"), body: t("Tenant isolati, white label e commissioni ai reseller calcolate sull'uso saldato.", "Isolated tenants, white label and reseller commissions computed on settled usage.") },

@@ -113,7 +113,7 @@ PostgreSQL, Valkey, OpenBao o alla telemetria.
 | Cluster → SMTP | Host, porta, utente e mittente pubblici in `settings`; password in OpenBao. Verifica email di accesso/invito e le impostazioni del dominio mittente. |
 | Cluster → S3 | Bucket dati, regione ed endpoint in `settings`; access key/secret in OpenBao. Usa bucket del tuo servizio, non quello pubblico delle release Ventic. |
 | Controller e servizi → OpenBao | HTTPS con CA verificata, autenticazione Kubernetes, ruoli legati ai ServiceAccount dell'installazione e policy ristrette. I Secret Kubernetes sono copie di consegna. |
-| Ventic → modelli | Endpoint approvato o agente remoto su hardware tuo, rete/TLS e credenziale limitata al provider. Se abiliti PII prepara anche il relativo target e la sua policy di trattamento. |
+| Ventic → modelli | Endpoint approvato o agente remoto su hardware tuo, rete/TLS e credenziale limitata al provider. |
 | Ventic → Licman | HTTPS in uscita verso `licman-saas.netter.io:443`, chiave pubblica fissata e orologio UTC corretto. Nessuna credenziale publisher Docker Hub/S3 serve al cliente. |
 
 Registra il kubeconfig in `private/staging/kubeconfig` (`0600`) e ispeziona l'UID
@@ -301,8 +301,8 @@ tuo hardware e un runtime supportato. Prepara DNS/reti/TLS del target e capacit�
 GPU/RAM adatte al modello; il chart del portale non include pesi o noleggio GPU.
 
 Crea un workspace, assegna utenti/ruoli, scegli i modelli consentiti e le policy.
-Se richiedi PII, configura e verifica il target prima di imporla al workspace:
-un target obbligatorio mancante blocca la richiesta. Emetti una chiave API limitata
+
+Emetti una chiave API limitata
 al workspace e verifica una risposta, SSE, contabilizzazione, revoca ed export.
 
 I wallet non ricevono credito gratuito dalla demo software. Per flussi che
